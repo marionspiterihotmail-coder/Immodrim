@@ -29,3 +29,9 @@
 .guides-links a { display: block; height: 100%; border: 1px solid var(--brand-line); border-radius: 16px; padding: .9rem 1.1rem; text-decoration: none; font-weight: 600; color: inherit; background: #fff; }
 .guides-links a:hover, .guides-links a:focus-visible { border-color: var(--brand); }
 .guides-band .guides-all a { font-weight: 600; }
+/* Chiffres clés des pages villes */
+.ville-chiffres .table-wrap { max-width: 52rem; margin-bottom: 1.2rem; }
+.ville-table { width: 100%; border-collapse: collapse; font-size: .97rem; background: #fff; }
+.ville-table th, .ville-table td { text-align: left; border: 1px solid var(--brand-line); padding: .6rem .8rem; vertical-align: top; }
+.ville-table th { background: var(--ice-100); width: 42%; font-weight: 600; }
+.ville-chiffres p { max-width: 52rem; }
