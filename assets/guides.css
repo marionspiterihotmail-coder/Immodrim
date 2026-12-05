@@ -23,3 +23,9 @@
 .guide-section { margin-top: 2.5rem; }
 .guide-section > h2 a { text-decoration: none; color: inherit; }
 .guide-card h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+/* Bloc « Nos guides » sur les pages de services */
+.guides-band { padding: 3rem 0; }
+.guides-links { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.guides-links a { display: block; height: 100%; border: 1px solid var(--brand-line); border-radius: 16px; padding: .9rem 1.1rem; text-decoration: none; font-weight: 600; color: inherit; background: #fff; }
+.guides-links a:hover, .guides-links a:focus-visible { border-color: var(--brand); }
+.guides-band .guides-all a { font-weight: 600; }
