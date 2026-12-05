@@ -37,9 +37,9 @@
 .ville-chiffres p { max-width: 52rem; }
 
 /* À propos */
-.apropos-intro { display: grid; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; }
+.apropos-intro { display: grid; gap: 1.5rem; align-items: start; margin-bottom: 1.5rem; }
+.apropos-intro h2 { margin-top: 0; }
 .apropos-photo { width: min(100%, 300px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 28px; box-shadow: var(--shadow); }
-.apropos-intro .guide-short { margin: 0; }
 @media (min-width: 760px) { .apropos-intro { grid-template-columns: 300px 1fr; gap: 2.2rem; } }
 .apropos-quote { margin: 1rem 0 1.4rem; padding: 1rem 1.3rem; border-left: 4px solid var(--brand, #4b3be0); background: var(--ice-100); border-radius: 0 14px 14px 0; max-width: 52rem; }
 .apropos-quote p:first-child { font-size: 1.15rem; font-weight: 600; margin: 0 0 .4rem; }
