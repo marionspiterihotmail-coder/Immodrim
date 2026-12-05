@@ -6,14 +6,66 @@ Dans le neuf, le service est gratuit pour l'acquéreur (rémunération par le pr
 
 Immodrim travaille en partenariat avec de grands promoteurs et accompagne ses clients du premier échange à la remise des clés : sélection de programmes, simulation de financement, suivi du chantier, assistance post-livraison. Premier échange et estimation sans engagement.
 
-## Guides pratiques (mis à jour le 5 décembre 2026, par Cédric Brachet)
+## Guides pratiques (mis à jour le 5 décembre 2026)
 
 - [Tous les guides](https://immodrim.com/guides)
-- [Frais de notaire dans le neuf en 2026](https://immodrim.com/guide-frais-de-notaire-neuf): environ 2 à 3 % du prix dans le neuf contre 7 à 8 % dans l'ancien, explications et exemple
-- [PTZ 2026 en Île-de-France](https://immodrim.com/guide-ptz-2026): conditions, plafonds de revenus par zone, part financée, remboursement
-- [Acheter sur plan (VEFA)](https://immodrim.com/guide-vefa-etapes-paiements): étapes, calendrier des paiements (35 %, 70 %, 95 %, solde), dépôt de garantie, garanties légales
-- [Acheter neuf ou ancien](https://immodrim.com/guide-neuf-ou-ancien): comparaison des coûts, aides, énergie, délais
-- [Investir dans le neuf en 2026 : dispositif Jeanbrun](https://immodrim.com/guide-investir-neuf-2026): conditions, amortissement de 3,5 à 5,5 %, plafonds, loyers, points de vigilance
+
+### Acheter son logement
+
+- [Acheter son logement : tous les guides](https://immodrim.com/guides-acheter)
+- [Frais de notaire dans le neuf en 2026 : combien prévoir ?](https://immodrim.com/guide-frais-de-notaire-neuf): Frais de notaire dans le neuf en 2026 : environ 2 à 3 % du prix, contre 7 à 8 % dans l'ancien. Ce qu'ils contiennent, pourquoi ils sont réduits et comment les estimer.
+- [Acheter sur plan (VEFA) : étapes, calendrier des paiements et garanties](https://immodrim.com/guide-vefa-etapes-paiements): Acheter un logement sur plan en VEFA : les étapes de la réservation à la remise des clés, le calendrier des paiements plafonné par la loi et les garanties qui vous protègent.
+- [Acheter neuf ou ancien en Île-de-France : comment choisir ?](https://immodrim.com/guide-neuf-ou-ancien): Neuf ou ancien en Île-de-France : prix, frais de notaire, aides, charges, travaux, délais. Les vraies différences pour choisir selon votre projet.
+- [Acheter un logement ancien : les étapes, de la visite à l'acte](https://immodrim.com/guide-acheter-ancien): Acheter un appartement ou une maison ancienne en Île-de-France : offre, compromis, délai de rétractation, prêt, diagnostics, acte chez le notaire. Le calendrier complet.
+- [Acheter dans le neuf avec des revenus modestes : BRS, PSLA, TVA à 5,5 %](https://immodrim.com/guide-brs-revenus-modestes): Bail réel solidaire (BRS), location-accession (PSLA), TVA à 5,5 % près des quartiers en rénovation : trois dispositifs pour acheter un logement neuf moins cher sous conditions de revenus.
+- [Compromis ou promesse de vente : ce que l'on signe et comment se rétracter](https://immodrim.com/guide-compromis-promesse-vente): Compromis de vente ou promesse unilatérale : différences, dépôt de garantie, délai de rétractation de 10 jours, conditions suspensives, délai jusqu'à l'acte.
+- [Visiter un appartement : la liste des points à vérifier](https://immodrim.com/guide-visiter-appartement): La liste complète pour visiter un appartement avant d'acheter : logement, immeuble, copropriété, quartier, documents à demander et questions à poser au vendeur.
+- [Négocier le prix d'un bien immobilier : méthode et arguments](https://immodrim.com/guide-negocier-prix-immobilier): Comment négocier le prix d'un appartement ou d'une maison : s'appuyer sur les ventes réelles, les travaux, le DPE, faire une offre écrite. Et dans le neuf, que négocier ?
+
+### Financer son achat
+
+- [Financer son achat : tous les guides](https://immodrim.com/guides-financer)
+- [PTZ 2026 en Île-de-France : conditions, plafonds et montant](https://immodrim.com/guide-ptz-2026): Prêt à taux zéro 2026 : qui y a droit, plafonds de revenus par zone, part du prix financée, durée. Les règles officielles expliquées simplement pour l'Île-de-France.
+- [Capacité d'emprunt : comment la banque la calcule en 2026](https://immodrim.com/guide-capacite-emprunt): Combien pouvez-vous emprunter ? La règle des 35 % d'endettement, la durée de 25 ans, le reste à vivre et l'apport : la méthode des banques expliquée avec un exemple.
+- [Quel apport pour acheter un logement en 2026 ?](https://immodrim.com/guide-apport-immobilier): Combien d'apport faut-il pour obtenir un prêt immobilier ? Ce que demandent les banques, d'où peut venir l'apport, et comment acheter avec peu d'apport.
+- [Assurance emprunteur : comment payer moins et en changer](https://immodrim.com/guide-assurance-emprunteur): Assurance de prêt immobilier : choisir une autre assurance que celle de la banque, en changer à tout moment, questionnaire de santé supprimé sous conditions, droit à l'oubli.
+- [Courtier ou banque : comment trouver le meilleur prêt immobilier](https://immodrim.com/guide-courtier-ou-banque): Passer par un courtier ou aller directement voir sa banque pour un prêt immobilier ? Rôle du courtier, rémunération, garanties, et comment comparer les offres.
+- [Les aides pour acheter un logement en Île-de-France en 2026](https://immodrim.com/guide-aides-achat-immobilier): PTZ, prêt Action Logement, BRS, location-accession, TVA réduite, prêt d'accession sociale : les aides pour acheter sa résidence principale en Île-de-France en 2026.
+
+### Investir pour louer
+
+- [Investir pour louer : tous les guides](https://immodrim.com/guides-investir)
+- [Investir dans le neuf en 2026 : le dispositif Jeanbrun (Relance logement)](https://immodrim.com/guide-investir-neuf-2026): Investissement locatif neuf en 2026 : le dispositif Jeanbrun (statut du bailleur privé) remplace le Pinel. Conditions, amortissement, plafonds, loyers et points de vigilance.
+- [Rentabilité locative : comment la calculer (brute et nette)](https://immodrim.com/guide-rentabilite-locative): Calculer la rentabilité d'un investissement locatif : rendement brut, net de charges, net d'impôt. Formules, exemple chiffré en Île-de-France et pièges à éviter.
+- [Louer vide ou meublé : bail, fiscalité, rentabilité](https://immodrim.com/guide-louer-vide-ou-meuble): Location vide ou meublée : durée du bail, dépôt de garantie, préavis, équipements obligatoires, fiscalité (revenus fonciers ou LMNP), et comment choisir.
+- [Où investir en Île-de-France : les critères pour choisir une ville](https://immodrim.com/guide-ou-investir-ile-de-france): Investissement locatif en Île-de-France : les critères pour choisir une ville (transports, Grand Paris Express, emplois, étudiants, prix, encadrement des loyers).
+- [Choisir son locataire et se protéger des impayés](https://immodrim.com/guide-choisir-locataire): Louer son logement : les documents que l'on peut demander (et ceux interdits), caution, garantie Visale, assurance loyers impayés, dépôt de garantie, état des lieux.
+- [Encadrement des loyers en Île-de-France : Paris, Plaine Commune, Est Ensemble](https://immodrim.com/guide-encadrement-loyers): Encadrement des loyers à Paris, Plaine Commune et Est Ensemble, prolongé jusqu'en novembre 2028 : loyer de référence majoré, complément de loyer, sanctions, règles en zone tendue.
+
+### Déclarer et payer ses impôts
+
+- [Déclarer et payer ses impôts : tous les guides](https://immodrim.com/guides-impots)
+- [Déclarer ses revenus locatifs : micro-foncier ou régime réel](https://immodrim.com/guide-declarer-revenus-locatifs): Location vide : comment déclarer vos loyers aux impôts. Micro-foncier (abattement de 30 % jusqu'à 15 000 €) ou régime réel (charges, intérêts, déficit foncier) : comment choisir.
+- [Déclarer une location meublée (LMNP) en 2026 : micro-BIC ou réel](https://immodrim.com/guide-lmnp-location-meublee): Loueur meublé non professionnel (LMNP) en 2026 : micro-BIC (abattement de 50 %), régime réel et amortissement, démarches, prélèvements sociaux, plus-value à la revente.
+- [Le déficit foncier : réduire ses impôts grâce aux travaux](https://immodrim.com/guide-deficit-foncier): Déficit foncier : quand vos charges dépassent vos loyers, la différence réduit votre revenu imposable jusqu'à 10 700 € par an, 21 400 € pour une rénovation énergétique (2026-2027).
+- [La déclaration des biens immobiliers sur impots.gouv : qui, quand, comment](https://immodrim.com/guide-declaration-biens-immobiliers): Déclaration d'occupation des biens immobiliers : tous les propriétaires sont concernés, à faire en ligne avant le 1er juillet en cas de changement. Mode d'emploi.
+- [Plus-value immobilière : calcul, impôt et exonérations en 2026](https://immodrim.com/guide-plus-value-immobiliere): Plus-value à la revente d'un bien immobilier : exonération de la résidence principale, taux de 19 % + 17,2 %, abattements selon la durée de détention, exonération après 22 et 30 ans.
+- [Taxe foncière et taxe sur les logements vacants : ce que paie le propriétaire](https://immodrim.com/guide-taxe-fonciere-logements-vacants): Taxe foncière : qui la paie, quand, exonération des logements neufs. Taxe sur les logements vacants (TLV) : 17 % puis 34 % en zone tendue, et ce qui change en 2027.
+
+### Vendre son bien
+
+- [Vendre son bien : tous les guides](https://immodrim.com/guides-vendre)
+- [Vendre son bien immobilier : les étapes, de l'estimation à l'acte](https://immodrim.com/guide-etapes-vente): Vendre un appartement ou une maison en Île-de-France : estimation, diagnostics, mandat, visites, offre, compromis, acte. Le calendrier et les points de vigilance.
+- [Estimer son bien immobilier : les méthodes pour trouver le bon prix](https://immodrim.com/guide-estimer-son-bien): Comment estimer la valeur d'un appartement ou d'une maison : prix des ventes récentes (DVF), comparaison, critères qui font varier le prix, estimation par un professionnel.
+- [Diagnostics immobiliers obligatoires : la liste et leur durée de validité](https://immodrim.com/guide-diagnostics-immobiliers): Vente ou location : la liste des diagnostics immobiliers obligatoires (DPE, amiante, plomb, électricité, gaz, termites, état des risques, audit énergétique) et leur durée de validité.
+- [Vendre avec ou sans agence immobilière : avantages, coûts, mandats](https://immodrim.com/guide-vendre-avec-ou-sans-agence): Vendre son bien seul ou avec une agence : ce que fait l'agent, les honoraires, mandat simple ou exclusif, et comment choisir selon votre situation.
+- [Vendre un logement loué : avec le locataire ou en donnant congé](https://immodrim.com/guide-vendre-bien-loue): Vendre un appartement loué : vendre occupé ou donner congé pour vente, délais (6 mois en location vide, 3 mois en meublé), droit de préemption du locataire, protections.
+
+### Être propriétaire
+
+- [Être propriétaire : tous les guides](https://immodrim.com/guides-proprietaire)
+- [La copropriété : charges, assemblée générale, syndic, travaux](https://immodrim.com/guide-copropriete): Vivre en copropriété : charges, tantièmes, assemblée générale annuelle, syndic, conseil syndical, fonds de travaux et plan pluriannuel de travaux.
+- [Rénovation énergétique : calendrier de la loi Climat et aides en 2026](https://immodrim.com/guide-renovation-energetique): Loi Climat : interdiction de louer les logements G (2025), F (2028), E (2034). Les aides en 2026 : MaPrimeRénov', éco-prêt à taux zéro, primes énergie, déficit foncier.
 
 ## Pages principales
 
