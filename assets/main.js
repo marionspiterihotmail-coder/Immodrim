@@ -9,8 +9,8 @@
     consentMonths: 6    // recommandation CNIL : renouveler le choix au plus tard tous les 6 mois
   };
 
-  /* ===== Numéro de version (discret, pied de page) : à mettre à jour à chaque mise en ligne ===== */
-  var VERSION = 'v4.5 · 25 oct. 2026';
+  /* ===== Numéro de version (discret, pied de page) : numéro seul, sans date ; à mettre à jour à chaque grosse mise en ligne ===== */
+  var VERSION = 'v5.0';
   var note = document.querySelector('.legal-note');
   if (note) {
     var ver = document.createElement('span');
