@@ -1,0 +1,20 @@
+/* Guides pratiques */
+.guide-hero { padding: 3rem 0 2.5rem; }
+.guide-hero .lead { max-width: 46rem; }
+.guide { max-width: 48rem; }
+.guide-meta { color: var(--muted); font-size: .95rem; margin: 0 0 1.5rem; }
+.guide-short { background: var(--brand-soft); border: 1px solid var(--brand-line); border-radius: 16px; padding: 1.1rem 1.3rem; margin-bottom: 1rem; }
+.guide-short h2 { margin-top: 0; font-size: 1.1rem; }
+.guide-short p { margin-bottom: 0; }
+.guide ul, .guide ol { padding-left: 1.3rem; }
+.guide li { margin-bottom: .45rem; }
+.guide-warn { font-weight: 600; border-left: 4px solid var(--brand); padding: .6rem .9rem; background: var(--ice-50); }
+.guide-faq { margin-top: 2.5rem; }
+.guide-cta { background: var(--ink); color: #fff; border-radius: 16px; padding: 1.4rem 1.5rem; margin: 2.5rem 0; }
+.guide-cta h2 { color: #fff; margin-top: 0; }
+.guide-cta .btn-primary { background: #fff; color: var(--ink); }
+.guide-sources ul, .guide-related ul { list-style: none; padding-left: 0; }
+.guide-list { list-style: none; padding-left: 0; display: grid; gap: 1rem; }
+.guide-card { border: 1px solid var(--brand-line); border-radius: 16px; padding: 1.1rem 1.3rem; margin: 0; }
+.guide-card h2 { margin: 0 0 .4rem; font-size: 1.15rem; }
+.guide-card p { margin: 0; color: var(--muted); }
