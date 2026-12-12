@@ -110,7 +110,7 @@
   </url>
   <url>
     <loc>https://immodrim.com/guides</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://immodrim.com/guide-frais-de-notaire-neuf</loc>
@@ -134,7 +134,7 @@
   </url>
   <url>
     <loc>https://immodrim.com/guides-acheter</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://immodrim.com/guides-financer</loc>
@@ -271,5 +271,9 @@
   <url>
     <loc>https://immodrim.com/a-propos</loc>
     <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://immodrim.com/guide-contrat-reservation-vefa</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
 </urlset>
