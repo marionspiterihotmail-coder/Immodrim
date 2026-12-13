@@ -1,0 +1,29 @@
+{
+  "_note": "Avis Google réels de la fiche Immodrim, copiés mot pour mot (fautes comprises) depuis Google Maps le 2026-12-13. Ne jamais reformuler ni inventer. Mettre à jour note/nombre quand de nouveaux avis arrivent, puis relancer: python outils/build_avis.py",
+  "rating": "5,0",
+  "count": 13,
+  "date_label": "décembre 2026",
+  "all_reviews_url": "https://www.google.com/maps/place/Immodrim/data=!4m8!3m7!1s0x41429008a51ea72b:0xc048c74c4d82bef8!8m2!3d48.6807824!4d2.5026636!9m1!1b1!16s%2Fg%2F11z_w5lwc4",
+  "write_review_url": "https://g.page/r/Cfi-gk1Mx0jAEBM/review",
+  "reviews": {
+    "stephane": {"name": "Stephane C.", "stars": 5, "text": "Je tiens à remercier chaleureusement l’agence Immodrim et tout particulièrement Cédric, qui m’a accompagné tout au long de mon projet.\n\nDu premier contact jusqu’à la finalisation, j’ai vraiment apprécié la qualité de son accompagnement. Cédric a toujours été disponible, à l’écoute, réactif et de très bon conseil. J’ai pu compter sur lui à chaque étape, avec le sentiment de ne jamais être seul face aux différentes démarches et interrogations.\n\nAu-delà de ses grandes qualités professionnelles, j’ai surtout apprécié son implication personnelle, sa gentillesse et son engagement. On sent qu’il prend réellement à cœur les projets qui lui sont confiés et qu’il met tout en œuvre pour que les choses se passent au mieux.\n\nC’est suffisamment rare pour être souligné !\n\nUn immense merci à Cédric pour son investissement et son accompagnement du début à la fin. Je garderai un excellent souvenir de cette expérience.\n\nJe recommande Immodrim sans la moindre hésitation. Une agence sérieuse, professionnelle et humaine, avec un interlocuteur comme Cédric qui fait vraiment toute la différence !"},
+    "chi": {"name": "Chi P.", "stars": 5, "text": "Mr Brachet me suis dans mes projets immobiliers depuis plusieurs années et je ne peux que le remercier pour ses conseils, son professionnalisme et sa disponibilité. Un très grand professionnel qui a à cœur d’accompagner avec soin ses clients\n\nMr PHAN"},
+    "bruno": {"name": "Bruno G.", "stars": 5, "text": "Cédric est vraiment l'agent immobilier rêvé. Agréable et surtout très pro, traiter avec lui fut un véritable plaisir. Je ne peux que le recommander si vous souhaitez un accompagnement au top. Encore merci pour tout"},
+    "nicolas": {"name": "Nicolas A.", "stars": 5, "text": "J'ai fait appel à Immodrim pour l'acquisition d'un bien d'investissement et je ne peux que saluer la qualité de leur service. L'accompagnement a été exemplaire à chaque étape : de la recherche et des conseils avant l'achat jusqu'au suivi après la signature, qui se poursuit encore aujourd'hui. Une équipe réactive, disponible et réellement investie sur le long terme. Je recommande vivement !"},
+    "saif": {"name": "Saif B.", "stars": 5, "text": "Un grand merci à Monsieur Cédric pour son aide précieuse dans la recherche et l'achat de mon appartement. Il m'a accompagné à chaque étape, depuis la recherche de plans jusqu'à la signature finale, avec beaucoup de disponibilité, de professionnalisme et de bons conseils. Je le recommande chaleureusement !"},
+    "tifaine": {"name": "Tifaine T.", "stars": 5, "text": "Cédric est très compétent et dispose d’un savoir incroyable sur la finance et l’immobilier. Il nous accompagne depuis bientôt 10 ans, en restant très actif à chaque demande. Merci encore à lui."},
+    "jerome": {"name": "Jerome F.", "stars": 5, "text": "Je recommande cette entreprise ! Du début de notre projet à la fin… on nous a écoutés, conseillés et tout s’est bien passé.\nParfait ! Au delà de nos attentes"},
+    "franck": {"name": "Franck V.", "stars": 5, "text": "Accompagnement de qualité, très bon suivi des dossiers, professionalisme et rigueur sont les mots clés ! Je recommande vivement"},
+    "florian": {"name": "Florian P.", "stars": 5, "text": "1ere experience tres reussie avec l'agence et specialement mr brachet qui m'a permis de trouver un bien qui correspondait à mes attentes. Je recommande à 100% et merci encore mr brachet pour votre patience et votrz professionnalisme"},
+    "fred": {"name": "Fred L.", "stars": 5, "text": "Accompagnement très professionnel de mon projet immobilier et dans la durée! Merci et cintinuez ainsi"},
+    "felix": {"name": "Félix L.", "stars": 5, "text": "Agence à l'écoute de ses clients et des retour pour s'améliorer.\nAccompagnement proche du client et adapté"}
+  },
+  "_not_shown": "romain s (cite des « programmes » recensés sur le site, ce qui ne correspond pas au site) et NAYAN BARUA (2 mots) restent visibles sur Google mais ne sont pas repris ici.",
+  "sets": {
+    "home": ["stephane", "saif", "bruno", "nicolas", "chi", "tifaine", "jerome", "franck", "florian", "fred", "felix"],
+    "acheter": ["saif", "florian", "jerome", "stephane", "bruno", "franck"],
+    "investir": ["nicolas", "chi", "tifaine", "stephane", "fred", "franck"],
+    "vendre": ["bruno", "stephane", "franck", "chi", "felix", "jerome"],
+    "apropos": ["tifaine", "chi", "stephane", "bruno", "nicolas", "fred"]
+  }
+}

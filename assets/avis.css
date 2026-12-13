@@ -1,0 +1,24 @@
+/* Bloc « Avis Google » (généré par outils/build_avis.py). Complète les styles .review* de style.css / refonte.css. */
+.gr-block .reviews-head { align-items: flex-end; }
+.gr-block .reviews-head h2 { margin: 0 0 .9rem; }
+.gr-summary { display: inline-flex; align-items: center; gap: .55rem; flex-wrap: wrap; padding: .55rem 1.1rem .55rem .8rem; border-radius: 999px; background: #fff; border: 1px solid var(--brand-line); box-shadow: var(--shadow-soft); color: var(--ink); text-decoration: none; font-weight: 600; transition: box-shadow .2s, border-color .2s; }
+.gr-summary:hover { border-color: var(--brand); box-shadow: 0 10px 28px rgba(46, 35, 148, .16); }
+.gr-summary:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.gr-g { flex-shrink: 0; }
+.gr-score { font-family: "Figtree", system-ui, sans-serif; font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.gr-stars { color: #f5b301; letter-spacing: .12em; font-size: 1.05rem; line-height: 1; }
+.gr-count { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--brand-line); }
+.gr-block .review footer span:last-child { font-size: .9rem; }
+.gr-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem 1.6rem; margin: 1.6rem 0 0; }
+.gr-write { color: var(--brand); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.gr-write:hover { color: var(--brand-dark, var(--brand)); }
+@media (max-width: 560px) {
+  .gr-summary { font-size: .95rem; }
+  .gr-links { flex-direction: column; }
+  .gr-links .btn { width: 100%; justify-content: center; }
+  .gr-block .review-side { display: none; }
+  .gr-block .review-hint { align-self: flex-start; }
+  .gr-block .reviews-head { gap: .9rem; margin-bottom: 1.4rem; }
+}
+.gr-block .reviews-head > div { flex: 1 1 auto; min-width: 0; }
+.gr-block .reviews-head h2 { max-width: 40rem; }
