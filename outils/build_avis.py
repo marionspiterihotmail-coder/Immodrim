@@ -41,6 +41,16 @@ PAGES = {
 }
 for c in CITY_PAGES:
     PAGES[c] = ("acheter", "Ils ont acheté avec Cédric", r'\n    <section id="contact"')
+# Simulateur : bloc d'avis après le résultat (la page pub) ou avant « Pourquoi le neuf » ; plus une pastille en haut de page
+PAGES["capacite-emprunt"] = ("acheter", "Ils ont acheté avec Cédric", r'\n    <section class="cap-why-section"')
+PAGES["simulation-emprunt"] = ("acheter", "Ils ont acheté avec Cédric", r'\n  </main>')
+P_START, P_END = "<!-- avis-pastille:start -->", "<!-- avis-pastille:end -->"
+
+
+def pill():
+    return (f'{P_START}<a class="gr-summary gr-pill" href="#avis">{G_LOGO}<strong class="gr-score">{DATA["rating"]}</strong>'
+            f'<span class="gr-stars" role="img" aria-label="Note de {DATA["rating"]} sur 5">★★★★★</span>'
+            f'<span class="gr-count">{DATA["count"]} avis Google</span></a>{P_END}')
 
 
 def esc(s):
@@ -107,6 +117,8 @@ def apply(page, set_name, title, anchor):
         assert "/assets/avis.css" in out, f"{page}: lien CSS non ajouté"
     else:
         out = re.sub(r'/assets/avis\.css\?v=\d+', CSS_LINK.split('href="')[1].split('"')[0], out)
+    if P_START in out:
+        out = re.sub(re.escape(P_START) + r".*?" + re.escape(P_END), lambda m: pill(), out, flags=re.S)
     if out != src:
         open(path, "w", encoding="utf-8", newline="\r\n" if crlf else "\n").write(out)
         print("mis à jour :", page)

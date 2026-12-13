@@ -18,7 +18,8 @@
     dureeDefaut: 25
   };
   /* Zone PTZ retenue par département (la zone exacte dépend de la commune : on garde la plus prudente) */
-  var ZONE = { '75': 'A', '92': 'A', '93': 'A', '94': 'A', '77': 'B1', '78': 'B1', '91': 'B1', '95': 'B1' };
+  var ZONE = { '75': 'A', 'pc': 'A', 'gc': 'B1', 'autre': 'B2', '92': 'A', '93': 'A', '94': 'A', '77': 'B1', '78': 'B1', '91': 'B1', '95': 'B1' };
+  var ZONE_LAB = { '75': 'Paris', 'pc': 'Petite couronne (92, 93, 94)', 'gc': 'Grande couronne (77, 78, 91, 95)', 'autre': 'Ailleurs' };
   var CAL_URL = 'https://calendar.app.google/qUj4kktypTnpNeL46';
   var SHEET_URL = 'https://script.google.com/macros/s/AKfycbygs1WZYLfGrk5Ck1CdbRle-MC4G7F86mM_5bEAir6wjYl6URcg-rRpKQ6EBS6LEHeM/exec'; /* même script que l'estimation : onglet « Simulations » */
   var HUBSPOT_URL = 'https://api-eu1.hsforms.com/submissions/v3/integration/submit/149488423/6660e385-b2ea-47ee-ad42-4515968c87e8';
@@ -204,7 +205,7 @@
     var np = form.querySelector('input[name="nbp"]:checked');
     return {
       rev: digits(field('rev').value), cha: digits(field('cha').value), app: digits(field('app').value),
-      dep: field('dep').value, zone: ZONE[field('dep').value] || 'B1', nbp: np ? parseInt(np.value, 10) : 2,
+      dep: field('dep').value, zone: ZONE[field('dep').value] || 'B2', nbp: np ? parseInt(np.value, 10) : 2,
       rp: !rp || rp.value === 'Oui', primo: !pr || pr.value === 'Oui', al: !!al && al.value === 'oui', alRaw: al ? al.value : 'non'
     };
   };
@@ -356,7 +357,7 @@
     var lines = [
       'SIMULATION DE CAPACITÉ D’EMPRUNT',
       'Revenus nets mensuels du foyer : ' + p.rev + ' € · Crédits en cours : ' + p.cha + ' €/mois · Apport : ' + p.app + ' €',
-      'Département : ' + g('dep') + ' · Personnes dans le logement : ' + p.nbp,
+      'Zone : ' + (ZONE_LAB[g('dep')] || g('dep')) + ' · Personnes dans le logement : ' + p.nbp,
       'Résidence principale : ' + (p.rp ? 'oui' : 'non') + ' · Primo-accédant : ' + (p.primo ? 'oui' : 'non') + ' · Action Logement : ' + ({ oui: 'oui (salarié du privé, 10 salariés et +)', non: 'non', nsp: 'ne sait pas' }[p.alRaw]),
       'Résultat sur ' + HYP.dureeDefaut + ' ans : neuf ' + eur(en.prix) + ' (PTZ : ' + (en.ptz.eligible ? eur(en.P) : 'non') + ', Action Logement : ' + (en.alOn ? 'oui' : 'non') + ') · ancien ' + eur(ea.prix),
       'Page : ' + location.pathname
@@ -366,7 +367,7 @@
     /* Registre des simulations (Google Sheet) : une ligne par simulation, pour l'équipe commerciale. N'empêche jamais l'affichage du résultat. */
     try {
       var row = { action: 'simulation', id: 'SIM-' + Date.now().toString(36).toUpperCase(), date: new Date().toISOString(), civilite: '', prenom: g('prenom'), nom: g('nom'), email: g('email'), telephone: g('telephone'),
-        revenus: p.rev, charges: p.cha, apport: p.app, departement: g('dep'), zone_ptz: p.zone, personnes: p.nbp, residence_principale: p.rp ? 'oui' : 'non', primo_accedant: p.primo ? 'oui' : 'non', action_logement: { oui: 'oui', non: 'non', nsp: 'ne sait pas' }[p.alRaw],
+        revenus: p.rev, charges: p.cha, apport: p.app, departement: ZONE_LAB[g('dep')] || g('dep'), zone_ptz: p.zone, personnes: p.nbp, residence_principale: p.rp ? 'oui' : 'non', primo_accedant: p.primo ? 'oui' : 'non', action_logement: { oui: 'oui', non: 'non', nsp: 'ne sait pas' }[p.alRaw],
         duree: HYP.dureeDefaut, taux: HYP.taux, mensualite_max: Math.round(en.M), eligible_ptz: en.ptz.eligible ? 'oui' : 'non', ptz: Math.round(en.P), prix_max_neuf: Math.round(en.prix), budget_neuf: Math.round(en.total), prix_max_ancien: Math.round(ea.prix), budget_ancien: Math.round(ea.total),
         ecart_neuf_ancien: Math.round(en.prix - ea.prix), page: location.pathname };
       fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(row) }).catch(function () {});
