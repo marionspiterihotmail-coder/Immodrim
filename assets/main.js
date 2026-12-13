@@ -5,7 +5,7 @@
   /* ===== À renseigner avant la mise en ligne ===== */
   var CONFIG = {
     ga4Id: '',          // ex. 'G-XXXXXXXXXX' (laisser vide = pas de mesure d'audience)
-    metaPixelId: '',    // ex. '1234567890' (laisser vide = pas de pixel Meta)
+    metaPixelId: '967785569025653', // ex. '1234567890' (laisser vide = pas de pixel Meta)
     consentMonths: 6    // recommandation CNIL : renouveler le choix au plus tard tous les 6 mois
   };
 
@@ -224,7 +224,8 @@
         if (!r.ok) { throw new Error('http ' + r.status); }
         form.reset();
         setStatus('Merci, votre demande est bien envoyée. Nous revenons vers vous rapidement.', 'ok');
-        if (window.fbq && getConsent().ads) { window.fbq('track', 'Lead'); }
+        if (window.fbq && getConsent().ads) { window.fbq('track', 'Lead', { content_name: 'contact' }); }
+        if (window.gtag && getConsent().audience) { window.gtag('event', 'generate_lead', { form: 'contact' }); }
       }).catch(function () {
         setStatus("L'envoi a échoué. Merci de réessayer dans un instant.", 'err');
       }).then(function () { btn.disabled = false; });
@@ -445,7 +446,7 @@
         .then(function (r) { if (!r.ok) { throw new Error('http ' + r.status); } return true; });
       Promise.all([hubP, sheetP])
         .then(function (res) {
-          if (window.fbq && getConsent().ads) { window.fbq('track', 'Lead'); }
+          if (window.fbq && getConsent().ads) { window.fbq('track', 'Lead', { content_name: 'estimation' }); }
           if (window.gtag && getConsent().audience) { window.gtag('event', 'generate_lead', { form: 'estimation' }); }
           if (wantMail) { return; }
           var s = res[1];
@@ -537,6 +538,16 @@
       el.addEventListener('click', function (e) { e.preventDefault(); prefs.hidden = false; openSettings(); });
     });
   }
+
+  /* ===== Conversion « rendez-vous » : clic vers l'agenda de prise de rendez-vous (uniquement si l'utilisateur a accepté les cookies concernés).
+     On mesure le clic, pas la confirmation du rendez-vous (l'agenda est chez Google). ===== */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="calendar.app.google"]') : null;
+    if (!a) { return; }
+    var c = getConsent();
+    if (window.fbq && c.ads) { window.fbq('track', 'Schedule', { content_name: 'prise-rdv', page: location.pathname }); }
+    if (window.gtag && c.audience) { window.gtag('event', 'prise_rdv_clic', { page: location.pathname }); }
+  });
 
   /* Blocs qui s'animent à l'apparition (barres, étapes) */
   (function () {
