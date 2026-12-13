@@ -5,7 +5,7 @@
   /* ===== À renseigner avant la mise en ligne ===== */
   var CONFIG = {
     ga4Id: '',          // ex. 'G-XXXXXXXXXX' (laisser vide = pas de mesure d'audience)
-    metaPixelId: '',    // ex. '1234567890' (laisser vide = pas de pixel Meta)
+    metaPixelId: '967785569025653', // ex. '1234567890' (laisser vide = pas de pixel Meta)
     consentMonths: 6    // recommandation CNIL : renouveler le choix au plus tard tous les 6 mois
   };
 
