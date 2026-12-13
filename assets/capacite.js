@@ -351,7 +351,7 @@
     var guard = new Promise(function (res) { setTimeout(function () { res('lent'); }, 12000); });
     var minWait = new Promise(function (res) { setTimeout(res, reduce ? 600 : 2600); });
     Promise.all([Promise.race([hubP, guard]), minWait]).then(function () {
-      if (window.fbq && consent().ads) { window.fbq('track', 'Lead'); }
+      if (window.fbq && consent().ads) { window.fbq('track', 'Lead', { content_name: 'capacite-emprunt' }); }
       if (window.gtag && consent().audience) { window.gtag('event', 'generate_lead', { form: 'capacite-emprunt' }); }
       showResult(p);
     }).catch(function () {
