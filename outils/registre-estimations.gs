@@ -1,5 +1,8 @@
-// Immodrim : registre des estimations (Google Apps Script) - v8
-var KEY = 'kxDX_MSO_YTRtLpOKFfBEQ';   // clé secrète de Cédric (lien de validation)
+// Immodrim : registre des estimations (Google Apps Script) - v9
+// La clé secrète de Cédric (lien de validation) n'est PAS écrite ici : elle est stockée dans
+// les propriétés du script (Paramètres du projet > Propriétés du script > ADMIN_KEY).
+// Pour en créer une nouvelle (ou la changer), exécuter une fois la fonction changerCle().
+var KEY = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY') || '';
 var SITE = 'https://immodrim.com'; // production
 var COLS = ['id','date','statut','fiche','civilite','prenom','nom','email','telephone','type','adresse','cp','ville','surface','terrain','pieces','chambres','etage','etages','annee','etat','specs','prix','delai','fourchette_basse','fourchette_haute','note_cedric','validee_le','comparables','jeton','avis','commentaire_client','avis_le','envoi_mail','niveaux','mitoyennete','dpe','exceptionnel','ajustements'];
 var PUBLIC = ['id','date','statut','type','adresse','surface','terrain','pieces','chambres','etage','etages','annee','etat','specs','fourchette_basse','fourchette_haute','note_cedric','comparables','avis','niveaux','mitoyennete','dpe','exceptionnel'];
@@ -22,7 +25,7 @@ function doGet(e) {
   var p = e.parameter || {};
   var sh = sheet_(), r = rowOf_(sh, p.id);
   if (!r) return json_({ error: 'notfound' });
-  var admin = p.k === KEY, client = !admin && p.t && p.t === String(val_(sh, r, 'jeton'));
+  var admin = !!KEY && p.k === KEY, client = !admin && p.t && p.t === String(val_(sh, r, 'jeton'));
   if (!admin && !client) return json_({ error: 'forbidden' });
   var vals = sh.getRange(r, 1, 1, COLS.length).getDisplayValues()[0], o = {};
   COLS.forEach(function (c, i) { if (admin || PUBLIC.indexOf(c) >= 0) o[c] = vals[i]; });
@@ -43,7 +46,7 @@ function doPost(e) {
   if (d.action === 'simulation') return simulation_(d);
   var sh = sheet_(), r;
   if (d.action === 'valider') {
-    if (d.k !== KEY) return json_({ error: 'forbidden' });
+    if (!KEY || d.k !== KEY) return json_({ error: 'forbidden' });
     r = rowOf_(sh, d.id); if (!r) return json_({ error: 'notfound' });
     col_(sh, r, 'fourchette_basse', d.fourchette_basse); col_(sh, r, 'fourchette_haute', d.fourchette_haute);
     col_(sh, r, 'note_cedric', d.note_cedric || ''); col_(sh, r, 'statut', 'Validée'); col_(sh, r, 'validee_le', new Date());
@@ -163,3 +166,19 @@ function comparables_(d) {
 }
 // À exécuter UNE fois à la main si Google redemande des autorisations.
 function autoriser() { UrlFetchApp.fetch('https://api-adresse.data.gouv.fr/search/?q=test&limit=1'); MailApp.getRemainingDailyQuota(); }
+
+// À exécuter à la main depuis l'éditeur Apps Script : génère une nouvelle clé secrète, l'enregistre
+// dans les propriétés du script et met à jour les liens de la colonne « fiche ». L'ancienne clé ne
+// fonctionne plus. La nouvelle clé s'affiche dans le journal d'exécution.
+function changerCle() {
+  var cle = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 8);
+  PropertiesService.getScriptProperties().setProperty('ADMIN_KEY', cle);
+  var sh = sheet_(), n = sh.getLastRow() - 1, c = COLS.indexOf('fiche') + 1;
+  if (n > 0) {
+    var ids = sh.getRange(2, 1, n, 1).getValues();
+    sh.getRange(2, c, n, 1).setValues(ids.map(function (r) {
+      return [r[0] ? SITE + '/fiche?id=' + encodeURIComponent(r[0]) + '&k=' + cle : ''];
+    }));
+  }
+  Logger.log('Nouvelle clé enregistrée. Liens « fiche » mis à jour : ' + Math.max(n, 0));
+}
