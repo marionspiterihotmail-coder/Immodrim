@@ -9,6 +9,15 @@
     consentMonths: 6    // recommandation CNIL : renouveler le choix au plus tard tous les 6 mois
   };
 
+  /* ===== Statistiques de visites Vercel Web Analytics : sans cookie, sans donnée personnelle, donc sans consentement ===== */
+  if (location.hostname === 'immodrim.com' || location.hostname === 'www.immodrim.com') {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    var vaScript = document.createElement('script');
+    vaScript.defer = true;
+    vaScript.src = '/_vercel/insights/script.js';
+    document.head.appendChild(vaScript);
+  }
+
   /* ===== Numéro de version (discret, pied de page) : numéro seul, sans date ; à mettre à jour à chaque grosse mise en ligne ===== */
   var VERSION = 'v5.0';
   var note = document.querySelector('.legal-note');
