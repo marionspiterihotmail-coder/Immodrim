@@ -20,9 +20,10 @@
   <link rel="stylesheet" href="/assets/style.css?v=23">
   <link rel="stylesheet" href="/assets/refonte.css?v=18">
   <link rel="stylesheet" href="/assets/guides.css?v=7">
-  <link rel="stylesheet" href="/assets/capacite.css?v=1">
+  <link rel="stylesheet" href="/assets/avis.css?v=1">
+  <link rel="stylesheet" href="/assets/capacite.css?v=3">
   <script src="/assets/main.js?v=41" defer></script>
-  <script src="/assets/capacite.js?v=5" defer></script>
+  <script src="/assets/capacite.js?v=7" defer></script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebPage","@id":"https://immodrim.com/capacite-emprunt#webpage","url":"https://immodrim.com/capacite-emprunt","name":"Combien pouvez-vous emprunter ? Simulateur neuf et ancien – Immodrim","inLanguage":"fr-FR","isPartOf":{"@id":"https://immodrim.com/#website"},"description":"Comparez en 2 minutes ce que vous pouvez acheter dans le neuf et dans l’ancien : prêt à taux zéro et Action Logement vérifiés pour vous. Gratuit, sans engagement."},
@@ -91,12 +92,13 @@
       <div class="container hero-grid">
         <div>
           <h1 id="titre-page">Combien pouvez&#8209;vous emprunter&nbsp;?</h1>
-          <p class="lead">Comparez en 2 minutes ce que vous pouvez acheter dans le neuf et dans l’ancien. Prêt à taux zéro et Action Logement vérifiés pour vous.</p>
+          <p class="lead">Découvrez en 2 minutes le prix du logement que vous pouvez acheter, dans le neuf et dans l’ancien. Le prêt à taux zéro est calculé pour vous.</p>
           <ul class="hero-points">
             <li>Gratuit et sans engagement</li>
             <li>Résultat immédiat, neuf et ancien côte à côte</li>
-            <li>Vos aides (PTZ, Action Logement) calculées pour vous</li>
+            <li>Prêt à taux zéro et aides vérifiés pour vous</li>
           </ul>
+          <!-- avis-pastille:start --><a class="gr-summary gr-pill" href="#avis"><svg class="gr-g" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg><strong class="gr-score">5,0</strong><span class="gr-stars" role="img" aria-label="Note de 5,0 sur 5">★★★★★</span><span class="gr-count">13 avis Google</span></a><!-- avis-pastille:end -->
         </div>
 
         <div class="form-card estim-card cap-card">
@@ -104,24 +106,16 @@
             <div class="estim-head"><p class="estim-count" id="cap-count" aria-live="polite">Étape 1 sur 5</p><div class="estim-bar" aria-hidden="true"><span></span></div></div>
 
             <fieldset class="estim-step" data-step="1">
-              <legend>Parlons de votre budget</legend>
-              <div class="field"><label for="c-rev">Revenus nets mensuels du foyer</label><div class="with-unit"><input id="c-rev" name="rev" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex : 3 500" required><span aria-hidden="true">€ / mois</span></div><small class="hint">Avant impôt, primes régulières incluses. Additionnez les revenus si vous achetez à deux.</small></div>
-              <div class="field"><label for="c-cha">Crédits, leasing et pensions en cours</label><div class="with-unit"><input id="c-cha" name="cha" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span aria-hidden="true">€ / mois</span></div><small class="hint">Mensualités à rembourser chaque mois. Laissez vide s’il n’y en a pas.</small></div>
-              <div class="field"><label for="c-app">Votre apport personnel</label><div class="with-unit"><input id="c-app" name="app" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span aria-hidden="true">€</span></div><small class="hint">L’épargne que vous pouvez investir dans l’achat.</small></div>
-              <ul class="estim-assure"><li>Rapide</li><li>Sans engagement</li><li>Données protégées</li></ul>
-              <div class="estim-actions"><button class="btn btn-primary" type="button" data-next>Commencer</button></div>
+              <legend>Où souhaitez-vous acheter&nbsp;?</legend>
+              <fieldset class="sub"><legend class="sub-legend">Zone de recherche</legend>
+                <div class="opts opts-zone"><label class="opt"><input type="radio" name="dep" value="75" required><span>Paris</span></label><label class="opt"><input type="radio" name="dep" value="pc"><span>Petite couronne <small>(92, 93, 94)</small></span></label><label class="opt"><input type="radio" name="dep" value="gc"><span>Grande couronne <small>(77, 78, 91, 95)</small></span></label><label class="opt"><input type="radio" name="dep" value="autre"><span>Ailleurs</span></label></div></fieldset>
+              <fieldset class="sub"><legend class="sub-legend">Combien de personnes vivront dans le logement&nbsp;?</legend>
+                <div class="opts opts-5"><label class="opt"><input type="radio" name="nbp" value="1"><span>1</span></label><label class="opt"><input type="radio" name="nbp" value="2" checked><span>2</span></label><label class="opt"><input type="radio" name="nbp" value="3"><span>3</span></label><label class="opt"><input type="radio" name="nbp" value="4"><span>4</span></label><label class="opt"><input type="radio" name="nbp" value="5"><span>5+</span></label></div></fieldset>
+              <ul class="estim-assure"><li>2 minutes</li><li>Gratuit, sans engagement</li><li>Données protégées</li></ul>
+              <div class="estim-actions"><button class="btn btn-primary" type="button" data-next>Commencer ma simulation</button></div>
             </fieldset>
 
             <fieldset class="estim-step" data-step="2">
-              <legend>Où souhaitez-vous acheter&nbsp;?</legend>
-              <div class="field"><label for="c-dep">Département</label>
-                <select id="c-dep" name="dep" required><option value="75">Paris (75)</option><option value="92" selected>Hauts-de-Seine (92)</option><option value="93">Seine-Saint-Denis (93)</option><option value="94">Val-de-Marne (94)</option><option value="78">Yvelines (78)</option><option value="91">Essonne (91)</option><option value="95">Val-d’Oise (95)</option><option value="77">Seine-et-Marne (77)</option></select></div>
-              <fieldset class="sub"><legend class="sub-legend">Combien de personnes vivront dans le logement&nbsp;?</legend>
-                <div class="opts opts-5"><label class="opt"><input type="radio" name="nbp" value="1"><span>1</span></label><label class="opt"><input type="radio" name="nbp" value="2" checked><span>2</span></label><label class="opt"><input type="radio" name="nbp" value="3"><span>3</span></label><label class="opt"><input type="radio" name="nbp" value="4"><span>4</span></label><label class="opt"><input type="radio" name="nbp" value="5"><span>5 ou +</span></label></div></fieldset>
-              <div class="estim-actions"><button class="btn btn-ghost" type="button" data-prev>Retour</button><button class="btn btn-primary" type="button" data-next>Étape suivante</button></div>
-            </fieldset>
-
-            <fieldset class="estim-step" data-step="3">
               <legend>Votre situation</legend>
               <fieldset class="sub"><legend class="sub-legend">Ce sera votre résidence principale&nbsp;?</legend>
                 <div class="opts opts-2 opts-civ"><label class="opt"><input type="radio" name="rp" value="Oui" required><span>Oui</span></label><label class="opt"><input type="radio" name="rp" value="Non"><span>Non</span></label></div></fieldset>
@@ -130,31 +124,38 @@
                 <div class="opts opts-2 opts-civ"><label class="opt"><input type="radio" name="primo" value="Oui" required><span>Oui</span></label><label class="opt"><input type="radio" name="primo" value="Non"><span>Non</span></label></div></fieldset>
               <fieldset class="sub"><legend class="sub-legend">Travaillez-vous dans une entreprise privée de 10 salariés ou plus&nbsp;?</legend>
                 <div class="opts opts-3"><label class="opt"><input type="radio" name="al" value="oui" required><span>Oui</span></label><label class="opt"><input type="radio" name="al" value="non"><span>Non</span></label><label class="opt"><input type="radio" name="al" value="nsp"><span>Je ne sais pas</span></label></div></fieldset>
-              <div class="estim-actions"><button class="btn btn-ghost" type="button" data-prev>Retour</button><button class="btn btn-primary" type="button" data-next>Vérifier mes aides</button></div>
+              <div class="estim-actions"><button class="btn btn-ghost" type="button" data-prev>Retour</button><button class="btn btn-primary" type="button" data-next>Étape suivante</button></div>
+            </fieldset>
+
+            <fieldset class="estim-step" data-step="3">
+              <legend>Parlons de votre budget</legend>
+              <div class="field"><label for="c-rev">Revenus nets mensuels du foyer</label><div class="with-unit"><input id="c-rev" name="rev" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex : 3 500" required><span aria-hidden="true">€ / mois</span></div><small class="hint">Avant impôt, primes régulières incluses. Additionnez les revenus si vous achetez à deux.</small></div>
+              <div class="field"><label for="c-cha">Autres crédits en cours (auto, conso, leasing) et pensions</label><div class="with-unit"><input id="c-cha" name="cha" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span aria-hidden="true">€ / mois</span></div><small class="hint">Ce que vous remboursez chaque mois. Ne comptez pas le crédit du logement que vous allez vendre : il sera soldé à la vente. Laissez vide s’il n’y en a pas.</small></div>
+              <div class="field"><label for="c-app">Votre apport personnel</label><div class="with-unit"><input id="c-app" name="app" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span aria-hidden="true">€</span></div><small class="hint">L’épargne que vous mettez dans l’achat, plus ce qu’il vous restera de la vente de votre logement actuel si vous en avez un.</small></div>
+              <div class="estim-actions"><button class="btn btn-ghost" type="button" data-prev>Retour</button><button class="btn btn-primary" type="button" data-next>Voir mes premiers résultats</button></div>
             </fieldset>
 
             <fieldset class="estim-step" data-step="4">
-              <legend>Vos aides</legend>
+              <legend>Vos premiers résultats</legend>
               <div id="cap-verdict" class="aides" aria-live="polite"></div>
-              <div class="estim-actions"><button class="btn btn-ghost" type="button" data-prev>Retour</button><button class="btn btn-primary" type="button" data-next>Continuer</button></div>
+              <div class="estim-actions"><button class="btn btn-ghost" type="button" data-prev>Retour</button><button class="btn btn-primary" type="button" data-next>Voir mon résultat détaillé</button></div>
             </fieldset>
 
             <fieldset class="estim-step" data-step="5">
-              <legend>Votre résultat est prêt&nbsp;!</legend>
-              <p class="estim-sub">Renseignez vos coordonnées pour le découvrir tout de suite. Un conseiller Immodrim pourra ensuite vous aider à concrétiser votre projet.</p>
-              <div class="opts opts-2 opts-civ"><label class="opt"><input type="radio" name="civilite" value="Monsieur"><span>Monsieur</span></label><label class="opt"><input type="radio" name="civilite" value="Madame"><span>Madame</span></label></div>
+              <legend>Votre résultat détaillé est prêt&nbsp;!</legend>
+              <p class="estim-sub">Indiquez vos coordonnées pour l’afficher tout de suite. Cédric Brachet, fondateur d’Immodrim, pourra vous rappeler pour en parler, sans engagement.</p>
               <div class="form-row">
                 <div class="field"><label for="c-prenom">Prénom *</label><input id="c-prenom" name="prenom" type="text" autocomplete="given-name" required></div>
                 <div class="field"><label for="c-nom">Nom *</label><input id="c-nom" name="nom" type="text" autocomplete="family-name" required></div>
               </div>
               <div class="field"><label for="c-email">Adresse e-mail *</label><input id="c-email" name="email" type="email" autocomplete="email" placeholder="prenom.nom@exemple.fr" required></div>
-              <div class="field"><label for="c-tel">Téléphone *</label><input id="c-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" required></div>
+              <div class="field"><label for="c-tel">Téléphone *</label><input id="c-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" required><small class="hint">Uniquement pour échanger sur votre projet.</small></div>
               <div class="hp" aria-hidden="true"><label>Ne pas remplir <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
               <div class="consent">
                 <input id="c-rgpd" name="consentement" type="checkbox" required>
                 <label for="c-rgpd">J’accepte que mes données (dont mes revenus et charges) soient utilisées pour établir ma simulation et être recontacté(e) à ce sujet par Immodrim. Voir la <a href="/confidentialite">politique de confidentialité</a>.</label>
               </div>
-              <div class="estim-actions"><button class="btn btn-ghost" type="button" data-prev>Retour</button><button class="btn btn-primary" type="submit">Voir mon résultat</button></div>
+              <div class="estim-actions"><button class="btn btn-ghost" type="button" data-prev>Retour</button><button class="btn btn-primary" type="submit">Afficher mon résultat</button></div>
             </fieldset>
 
             <p id="cap-status" class="form-status" role="status" aria-live="polite"></p>
@@ -197,7 +198,13 @@
       <div class="container">
         <header class="res-head">
           <p class="res-kicker">Votre simulation</p>
-          <h1 id="t-res">Ce que vous pouvez acheter</h1>
+          <h1 id="t-res"><span class="res-lab">Dans le neuf, vous pouvez acheter un bien jusqu’à</span> <strong class="res-big" id="cap-big">–</strong></h1>
+          <p class="res-vs" id="cap-vs"></p>
+          <ul class="res-facts">
+            <li><span>Mensualité</span><strong id="cap-fact-mens">–</strong></li>
+            <li><span>Durée du prêt</span><strong id="cap-fact-dur">–</strong></li>
+            <li><span>Votre apport</span><strong id="cap-fact-app">–</strong></li>
+          </ul>
           <p class="res-sub" id="cap-sub"></p>
         </header>
 
@@ -207,27 +214,29 @@
         </div>
 
         <div class="cap-panel">
-          <div class="dur">
-            <div class="dur-head"><label for="cap-dur">Durée de votre prêt</label><output id="cap-dur-out" for="cap-dur">25 ans</output></div>
-            <input id="cap-dur" type="range" min="10" max="25" step="1" value="25" aria-describedby="dur-hint">
-            <div class="dur-ticks" aria-hidden="true"><span>10 ans</span><span>15 ans</span><span>20 ans</span><span>25 ans</span></div>
-            <p class="hint" id="dur-hint">Déplacez le curseur : vos montants se mettent à jour en direct.</p>
-          </div>
-
+          <h2 class="cap-panel-title">Le détail, neuf et ancien</h2>
           <div class="cmp-row cmp-neuf">
-            <div class="cmp-top"><div><h2>Dans le neuf</h2><span class="cmp-tag" id="cap-neuf-tag"></span></div><p class="cmp-prix"><span class="cmp-lab">Bien jusqu’à</span><strong id="cap-prix-neuf">–</strong></p></div>
+            <div class="cmp-top"><div><h3>Dans le neuf</h3><span class="cmp-tag" id="cap-neuf-tag"></span></div><p class="cmp-prix"><span class="cmp-lab">Bien jusqu’à</span><strong id="cap-prix-neuf">–</strong></p></div>
             <div class="cmp-bar" role="img" aria-label="Répartition du financement dans le neuf"><i class="seg seg-app" id="seg-neuf-app"></i><i class="seg seg-cap" id="seg-neuf-cap"></i><i class="seg seg-ptz" id="seg-neuf-P"></i><i class="seg seg-al" id="seg-neuf-AL"></i></div>
             <ul class="cmp-leg" id="cap-leg-neuf"></ul>
+            <p class="cmp-note" id="cap-neuf-note" hidden></p>
             <p class="cmp-budget" id="cap-budget-neuf"></p>
             <details class="cap-detail"><summary>Voir le détail du financement</summary><dl id="cap-detail-neuf"></dl></details>
           </div>
 
           <div class="cmp-row cmp-ancien">
-            <div class="cmp-top"><div><h2>Dans l’ancien</h2><span class="cmp-tag">Sans aide</span></div><p class="cmp-prix"><span class="cmp-lab">Bien jusqu’à</span><strong id="cap-prix-ancien">–</strong></p></div>
+            <div class="cmp-top"><div><h3>Dans l’ancien</h3><span class="cmp-tag">Sans aide</span></div><p class="cmp-prix"><span class="cmp-lab">Bien jusqu’à</span><strong id="cap-prix-ancien">–</strong></p></div>
             <div class="cmp-bar" role="img" aria-label="Répartition du financement dans l’ancien"><i class="seg seg-app" id="seg-ancien-app"></i><i class="seg seg-cap" id="seg-ancien-cap"></i></div>
             <ul class="cmp-leg" id="cap-leg-ancien"></ul>
             <p class="cmp-budget" id="cap-budget-ancien"></p>
             <details class="cap-detail"><summary>Voir le détail du financement</summary><dl id="cap-detail-ancien"></dl></details>
+          </div>
+
+          <div class="dur">
+            <div class="dur-head"><label for="cap-dur">Autre durée<label for="cap-dur">Et sur une autre durée&nbsp;?</label>nbsp;?</label><output id="cap-dur-out" for="cap-dur">25 ans</output></div>
+            <input id="cap-dur" type="range" min="10" max="25" step="1" value="25" aria-describedby="dur-hint">
+            <div class="dur-ticks" aria-hidden="true"><span>10 ans</span><span>15 ans</span><span>20 ans</span><span>25 ans</span></div>
+            <p class="hint" id="dur-hint">Déplacez le curseur : tous les montants se mettent à jour.</p>
           </div>
 
           <p class="cap-mens" id="cap-mens"></p>
@@ -235,30 +244,89 @@
         </div>
 
         <div class="cap-cta">
+          <img class="cap-cta-photo" src="/assets/img/cedric-brachet.webp" alt="Cédric Brachet, fondateur d’Immodrim" width="96" height="96" loading="lazy">
           <div>
             <h2>Et maintenant&nbsp;?</h2>
-            <p>Cédric Brachet, votre interlocuteur Immodrim, vous aide à trouver les programmes neufs qui correspondent à votre budget et vous oriente vers un financement.</p>
+            <p>Cédric Brachet, fondateur d’Immodrim, vous aide à trouver le logement neuf qui correspond à ce budget et vous oriente vers le bon financement. Le premier appel permet de faire le point sur votre projet.</p>
           </div>
           <div class="cap-cta-btns">
-            <a class="btn btn-primary" href="https://calendar.app.google/qUj4kktypTnpNeL46" target="_blank" rel="noopener noreferrer">Parler à un expert<span class="sr-only"> (nouvel onglet)</span></a>
-            <a class="btn btn-ghost" href="/acheter-neuf">Voir le neuf</a>
+            <a class="btn btn-primary" href="https://calendar.app.google/qUj4kktypTnpNeL46" target="_blank" rel="noopener noreferrer">Réserver un appel avec Cédric<span class="sr-only"> (nouvel onglet)</span></a>
+            <a class="btn btn-ghost" href="/acheter-neuf">Notre accompagnement</a>
           </div>
           <button type="button" class="link-btn" id="cap-edit">Modifier mes réponses</button>
         </div>
 
-        <aside class="cap-notes" aria-labelledby="t-notes">
-          <h2 id="t-notes">À savoir</h2>
+        <details class="cap-notes">
+          <summary>Hypothèses et conditions de cette simulation</summary>
           <ul>
-            <li><strong>Simulation indicative.</strong> Elle ne constitue ni une offre de prêt ni un engagement de financement. Seule votre banque décide, après étude complète de votre dossier (stabilité professionnelle, épargne, historique bancaire). Immodrim n’est pas un établissement de crédit.</li>
+            <li><strong>Simulation indicative.</strong> Elle ne constitue ni une offre de prêt ni un engagement de financement. Seule votre banque décide, après étude complète de votre dossier (stabilité professionnelle, épargne, historique bancaire). Immodrim n’est pas un établissement de crédit. Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</li>
             <li><strong>Hypothèses retenues</strong> : <span id="cap-hyp"></span>, garantie bancaire de 1,3 % du prix, frais de notaire de 2,5 % dans le neuf et de 7,5 % dans l’ancien. Les frais de dossier, les travaux et l’ameublement ne sont pas inclus. Les conditions réelles dépendent de la banque, de votre profil et de la durée.</li>
-            <li><strong>Prêt à taux zéro (PTZ)</strong> : appliqué uniquement au neuf, pour un appartement en immeuble collectif, une résidence principale et un primo-accédant, sous plafonds de ressources. Il suit le barème officiel (service-public.fr, vérifié en septembre 2026). Votre revenu fiscal de référence est estimé à partir de vos revenus nets annuels et la zone est déduite du département : la zone exacte dépend de la commune. La banque reste libre de l’accorder.</li>
+            <li><strong>Prêt à taux zéro (PTZ)</strong> : appliqué uniquement au neuf, pour un appartement en immeuble collectif, une résidence principale et un primo-accédant, sous plafonds de ressources. Il suit le barème officiel (service-public.fr, vérifié en septembre 2026). Votre revenu fiscal de référence est estimé à partir de vos revenus nets annuels. La zone retenue dépend de votre choix (Paris et petite couronne : zone A ; grande couronne : zone B1 ; ailleurs : zone B2) : la zone exacte dépend de la commune. La banque reste libre de l’accorder.</li>
             <li><strong>Prêt Action Logement</strong> : appliqué uniquement au neuf, à titre d’exemple (30&nbsp;000&nbsp;€ à 1&nbsp;% sur 20 ans). Il est réservé aux salariés d’entreprises privées de 10 salariés ou plus, sous conditions, à vérifier auprès d’Action Logement.</li>
             <li><strong>Revente et fiscalité</strong> : cette simulation ne tient compte ni de la fiscalité ni de l’évolution du prix du bien. Tout achat immobilier comporte des risques.</li>
           </ul>
-        </aside>
+        </details>
       </div>
     </section>
 
+
+    <!-- avis-google:start -->
+    <section id="avis" class="reviews gr-block" aria-labelledby="titre-avis">
+      <div class="container">
+        <div class="section-head reviews-head">
+          <div>
+            <h2 id="titre-avis">Ils ont acheté avec Cédric</h2>
+            <a class="gr-summary" href="https://www.google.com/maps/place/Immodrim/data=!4m8!3m7!1s0x41429008a51ea72b:0xc048c74c4d82bef8!8m2!3d48.6807824!4d2.5026636!9m1!1b1!16s%2Fg%2F11z_w5lwc4" target="_blank" rel="noopener"><svg class="gr-g" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg><strong class="gr-score">5,0</strong><span class="gr-stars" role="img" aria-label="Note de 5,0 sur 5">★★★★★</span><span class="gr-count">13 avis Google</span><span class="sr-only"> (nouvel onglet)</span></a>
+          </div>
+          <p class="review-hint">Faites défiler <span aria-hidden="true">→</span></p>
+        </div>
+        <div class="review-wrap">
+        <button class="review-btn review-side review-side-prev" id="review-prev" type="button" aria-label="Avis précédent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="review-btn review-side review-side-next" id="review-next" type="button" aria-label="Avis suivant"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <div class="review-track" id="review-track" role="region" aria-label="Avis clients Google" aria-roledescription="carrousel">
+          <article class="review" tabindex="0" aria-label="Avis Google de Saif B.">
+            <p class="review-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+            <p class="review-text">Un grand merci à Monsieur Cédric pour son aide précieuse dans la recherche et l'achat de mon appartement. Il m'a accompagné à chaque étape, depuis la recherche de plans jusqu'à la signature finale, avec beaucoup de disponibilité, de professionnalisme et de bons conseils. Je le recommande chaleureusement !</p>
+            <button class="review-more" type="button" hidden aria-expanded="false">Lire la suite</button>
+            <footer><span class="review-avatar" aria-hidden="true">S</span><span><strong>Saif B.</strong><br>Avis Google · décembre 2026</span></footer>
+          </article>
+          <article class="review" tabindex="0" aria-label="Avis Google de Florian P.">
+            <p class="review-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+            <p class="review-text">1ere experience tres reussie avec l'agence et specialement mr brachet qui m'a permis de trouver un bien qui correspondait à mes attentes. Je recommande à 100% et merci encore mr brachet pour votre patience et votrz professionnalisme</p>
+            <button class="review-more" type="button" hidden aria-expanded="false">Lire la suite</button>
+            <footer><span class="review-avatar" aria-hidden="true">F</span><span><strong>Florian P.</strong><br>Avis Google · décembre 2026</span></footer>
+          </article>
+          <article class="review" tabindex="0" aria-label="Avis Google de Jerome F.">
+            <p class="review-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+            <p class="review-text">Je recommande cette entreprise ! Du début de notre projet à la fin… on nous a écoutés, conseillés et tout s’est bien passé.<br>Parfait ! Au delà de nos attentes</p>
+            <button class="review-more" type="button" hidden aria-expanded="false">Lire la suite</button>
+            <footer><span class="review-avatar" aria-hidden="true">J</span><span><strong>Jerome F.</strong><br>Avis Google · décembre 2026</span></footer>
+          </article>
+          <article class="review" tabindex="0" aria-label="Avis Google de Stephane C.">
+            <p class="review-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+            <p class="review-text">Je tiens à remercier chaleureusement l’agence Immodrim et tout particulièrement Cédric, qui m’a accompagné tout au long de mon projet.<br>Du premier contact jusqu’à la finalisation, j’ai vraiment apprécié la qualité de son accompagnement. Cédric a toujours été disponible, à l’écoute, réactif et de très bon conseil. J’ai pu compter sur lui à chaque étape, avec le sentiment de ne jamais être seul face aux différentes démarches et interrogations.<br>Au-delà de ses grandes qualités professionnelles, j’ai surtout apprécié son implication personnelle, sa gentillesse et son engagement. On sent qu’il prend réellement à cœur les projets qui lui sont confiés et qu’il met tout en œuvre pour que les choses se passent au mieux.<br>C’est suffisamment rare pour être souligné !<br>Un immense merci à Cédric pour son investissement et son accompagnement du début à la fin. Je garderai un excellent souvenir de cette expérience.<br>Je recommande Immodrim sans la moindre hésitation. Une agence sérieuse, professionnelle et humaine, avec un interlocuteur comme Cédric qui fait vraiment toute la différence !</p>
+            <button class="review-more" type="button" hidden aria-expanded="false">Lire la suite</button>
+            <footer><span class="review-avatar" aria-hidden="true">S</span><span><strong>Stephane C.</strong><br>Avis Google · décembre 2026</span></footer>
+          </article>
+          <article class="review" tabindex="0" aria-label="Avis Google de Bruno G.">
+            <p class="review-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+            <p class="review-text">Cédric est vraiment l'agent immobilier rêvé. Agréable et surtout très pro, traiter avec lui fut un véritable plaisir. Je ne peux que le recommander si vous souhaitez un accompagnement au top. Encore merci pour tout</p>
+            <button class="review-more" type="button" hidden aria-expanded="false">Lire la suite</button>
+            <footer><span class="review-avatar" aria-hidden="true">B</span><span><strong>Bruno G.</strong><br>Avis Google · décembre 2026</span></footer>
+          </article>
+          <article class="review" tabindex="0" aria-label="Avis Google de Franck V.">
+            <p class="review-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</p>
+            <p class="review-text">Accompagnement de qualité, très bon suivi des dossiers, professionalisme et rigueur sont les mots clés ! Je recommande vivement</p>
+            <button class="review-more" type="button" hidden aria-expanded="false">Lire la suite</button>
+            <footer><span class="review-avatar" aria-hidden="true">F</span><span><strong>Franck V.</strong><br>Avis Google · décembre 2026</span></footer>
+          </article>
+        </div>
+        </div>
+        <div class="review-dots" id="review-dots" aria-hidden="true"></div>
+        <p class="gr-links"><a class="btn btn-ghost" href="https://www.google.com/maps/place/Immodrim/data=!4m8!3m7!1s0x41429008a51ea72b:0xc048c74c4d82bef8!8m2!3d48.6807824!4d2.5026636!9m1!1b1!16s%2Fg%2F11z_w5lwc4" target="_blank" rel="noopener">Voir tous les avis sur Google<span class="sr-only"> (nouvel onglet)</span></a><a class="gr-write" href="https://g.page/r/Cfi-gk1Mx0jAEBM/review" target="_blank" rel="noopener">Vous êtes client ? Laissez un avis<span class="sr-only"> (nouvel onglet)</span></a></p>
+      </div>
+    </section>
+    <!-- avis-google:end -->
     <section class="cap-why-section" aria-labelledby="t-pourquoi">
       <div class="container">
         <div class="section-head"><h2 id="t-pourquoi">Pourquoi le neuf permet d’emprunter plus</h2></div>

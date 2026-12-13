@@ -18,7 +18,8 @@
     dureeDefaut: 25
   };
   /* Zone PTZ retenue par département (la zone exacte dépend de la commune : on garde la plus prudente) */
-  var ZONE = { '75': 'A', '92': 'A', '93': 'A', '94': 'A', '77': 'B1', '78': 'B1', '91': 'B1', '95': 'B1' };
+  var ZONE = { '75': 'A', 'pc': 'A', 'gc': 'B1', 'autre': 'B2', '92': 'A', '93': 'A', '94': 'A', '77': 'B1', '78': 'B1', '91': 'B1', '95': 'B1' };
+  var ZONE_LAB = { '75': 'Paris', 'pc': 'Petite couronne (92, 93, 94)', 'gc': 'Grande couronne (77, 78, 91, 95)', 'autre': 'Ailleurs' };
   var CAL_URL = 'https://calendar.app.google/qUj4kktypTnpNeL46';
   var SHEET_URL = 'https://script.google.com/macros/s/AKfycbygs1WZYLfGrk5Ck1CdbRle-MC4G7F86mM_5bEAir6wjYl6URcg-rRpKQ6EBS6LEHeM/exec'; /* même script que l'estimation : onglet « Simulations » */
   var HUBSPOT_URL = 'https://api-eu1.hsforms.com/submissions/v3/integration/submit/149488423/6660e385-b2ea-47ee-ad42-4515968c87e8';
@@ -108,8 +109,17 @@
       box.appendChild(d); return d;
     };
     var e = engine(p, HYP.dureeDefaut, true), z = e.ptz;
+    /* Avant-goût du résultat : un palier arrondi à la dizaine de milliers inférieure */
+    var palier = Math.floor(e.prix / 10000) * 10000;
+    if (e.M > 0 && palier >= 50000) {
+      var t = document.createElement('div'); t.className = 'cap-teaser';
+      var tl = document.createElement('p'); tl.className = 'cap-teaser-lab'; tl.textContent = 'Bonne nouvelle : dans le neuf, votre budget dépasse'; t.appendChild(tl);
+      var tv = document.createElement('p'); tv.className = 'cap-teaser-val'; tv.textContent = eur(palier); t.appendChild(tv);
+      var ts = document.createElement('p'); ts.className = 'cap-teaser-sub'; ts.textContent = 'Votre résultat détaillé compare aussi l’ancien, avec votre mensualité.'; t.appendChild(ts);
+      box.appendChild(t);
+    }
     if (z.eligible) {
-      mk('ok', 'Vous semblez éligible au prêt à taux zéro', 'Dans le neuf, le PTZ peut financer jusqu’à ' + Math.round(z.quotite * 100) + ' % du coût retenu de l’opération, sans intérêts. Nous l’ajoutons à votre simulation.');
+      mk('ok', 'Vous semblez éligible au prêt à taux zéro', 'Dans le neuf, il peut financer jusqu’à ' + Math.round(z.quotite * 100) + ' % de votre achat, sans intérêts. Il est inclus dans votre résultat.');
     } else {
       var why = {
         ressources: 'Vos revenus dépassent le plafond de ressources pour ' + p.nbp + (p.nbp > 1 ? ' personnes' : ' personne') + ' dans cette zone (environ ' + eur(z.plafond) + ' de revenu fiscal de référence).',
@@ -119,12 +129,18 @@
       }[z.reason];
       mk('no', 'Pas de PTZ dans votre cas', why + ' La comparaison neuf et ancien reste possible.');
     }
-    if (p.al) { mk('ok', 'Le prêt Action Logement peut s’ajouter', 'Travailler dans une entreprise privée de 10 salariés ou plus ouvre droit à ce prêt complémentaire à taux réduit, sous conditions. Nous l’ajoutons à votre simulation du neuf.'); }
-    else { mk('no', p.alRaw === 'nsp' ? 'Action Logement : à vérifier' : 'Pas de prêt Action Logement', p.alRaw === 'nsp' ? 'Il est réservé aux salariés d’entreprises privées de 10 salariés ou plus. Demandez à votre employeur : si vous y avez droit, votre capacité sera encore plus élevée.' : 'Il est réservé aux salariés d’entreprises privées de 10 salariés ou plus.'); }
+    if (p.al) { mk('ok', 'Le prêt Action Logement peut s’ajouter', 'Ce prêt à taux réduit, sous conditions, est inclus dans votre résultat pour le neuf.'); }
+    else { mk('no', p.alRaw === 'nsp' ? 'Action Logement : à vérifier' : 'Pas de prêt Action Logement', p.alRaw === 'nsp' ? 'Il est réservé aux salariés d’entreprises privées de 10 salariés ou plus. Si c’est votre cas, votre budget sera encore plus élevé.' : 'Il est réservé aux salariés d’entreprises privées de 10 salariés ou plus.'); }
   };
 
   var top = function (f) { var r = f.getBoundingClientRect(); if (Math.abs(r.top - 84) > 24) { var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({ top: Math.max(0, r.top + window.pageYOffset - 84), behavior: rm ? 'auto' : 'smooth' }); } };
-  var shown = false;
+  /* Mesure de chaque étape atteinte (pour voir où les visiteurs s'arrêtent), seulement avec l'accord cookies */
+  var trackStep = function (n) {
+    var c = consent(), page = document.body.dataset.capPage || 'capacite-emprunt';
+    if (window.gtag && c.audience) { window.gtag('event', 'simulateur_etape', { etape: n, page_simulateur: page }); }
+    if (window.fbq && c.ads) { window.fbq('trackCustom', 'SimulateurEtape', { etape: n, page_simulateur: page }); }
+  };
+  var started = false;
   var show = function (i) {
     cur = i;
     steps.forEach(function (st, k) { st.classList.toggle('is-active', k === i); });
@@ -134,7 +150,8 @@
     if (steps[i].dataset.step === '4') { verdict(); }
     var first = steps[i].querySelector('input[type="text"],input[type="email"]');
     if (first && window.matchMedia('(min-width: 800px)').matches) { first.focus({ preventScroll: true }); }
-    if (shown) { top(form); } shown = true;
+    /* au chargement, on ne fait pas défiler la page : le visiteur doit voir le titre */
+    if (started) { top(form); trackStep(i + 1); } started = true;
   };
 
   var rules = {
@@ -188,7 +205,7 @@
     var np = form.querySelector('input[name="nbp"]:checked');
     return {
       rev: digits(field('rev').value), cha: digits(field('cha').value), app: digits(field('app').value),
-      dep: field('dep').value, zone: ZONE[field('dep').value] || 'B1', nbp: np ? parseInt(np.value, 10) : 2,
+      dep: field('dep').value, zone: ZONE[field('dep').value] || 'B2', nbp: np ? parseInt(np.value, 10) : 2,
       rp: !rp || rp.value === 'Oui', primo: !pr || pr.value === 'Oui', al: !!al && al.value === 'oui', alRaw: al ? al.value : 'non'
     };
   };
@@ -220,6 +237,7 @@
   var params = null, slider = $('cap-dur'), shown = {}, built = false;
   var SEGS = [['app', 'Apport', 'seg-app'], ['cap', 'Prêt principal', 'seg-cap'], ['P', 'Prêt à taux zéro', 'seg-ptz'], ['AL', 'Action Logement', 'seg-al']];
 
+  var eurR = function (n) { return eur(Math.round(n / 100) * 100); };
   var tween = function (el, to) {
     var from = shown[el.id] || 0; shown[el.id] = to;
     if (reduce || from === to) { el.textContent = eur(to); return; }
@@ -258,15 +276,15 @@
     var scale = Math.max(en.total, ea.total, 1);
     [['neuf', en, true], ['ancien', ea, false]].forEach(function (x) {
       var k = x[0], e = x[1];
-      tween($('cap-prix-' + k), e.prix);
-      $('cap-budget-' + k).textContent = 'Budget total, frais inclus : ' + eur(e.total);
+      tween($('cap-prix-' + k), roundK(e.prix));
+      $('cap-budget-' + k).textContent = 'Budget total, frais inclus : ' + eurR(e.total);
       var leg = $('cap-leg-' + k); leg.textContent = '';
       SEGS.forEach(function (sg) {
         var v = e[sg[0]] || 0, seg = $('seg-' + k + '-' + sg[0]);
         if (seg) { seg.style.width = (v / scale * 100) + '%'; seg.hidden = false; }
         if (v > 0.5) {
           var li = document.createElement('li'); var b = document.createElement('b'); b.className = sg[2]; li.appendChild(b);
-          li.appendChild(document.createTextNode(sg[1] + ' ' + eur(v))); leg.appendChild(li);
+          li.appendChild(document.createTextNode(sg[1] + ' ' + eurR(v))); leg.appendChild(li);
         }
       });
       fillDetail('cap-detail-' + k, e, x[2]);
@@ -277,24 +295,33 @@
     if (en.alOn) { why.push('au prêt Action Logement'); }
     why.push('aux frais de notaire d’environ 2,5 % au lieu de 7,5 %');
     var whyTxt = why.length > 1 ? why.slice(0, -1).join(', ') + ' et ' + why[why.length - 1] : why[0];
+    /* Réponse principale en tête : prix maximum dans le neuf, puis l'ancien et la mensualité */
+    tween($('cap-big'), roundK(en.prix));
+    $('cap-vs').textContent = 'contre ' + eur(roundK(ea.prix)) + ' dans l’ancien';
+    $('cap-fact-mens').textContent = eur(en.M) + ' / mois';
+    $('cap-fact-dur').textContent = dur + ' ans';
+    $('cap-fact-app').textContent = eur(params.app);
+    var nn = $('cap-neuf-note');
+    nn.hidden = !(en.ptz.eligible && en.cap < ea.cap);
+    nn.textContent = 'Le prêt de la banque est un peu plus petit dans le neuf : une partie de votre mensualité sert à rembourser le prêt à taux zéro. Au total, vous financez un bien plus cher.';
     var gb = $('cap-gain');
     if (en.M <= 0) {
       gb.hidden = false; $('cap-gain-big').textContent = 'Charges élevées';
       $('cap-gain-txt').textContent = 'Vos charges actuelles atteignent le taux d’endettement maximal : aucune mensualité n’est disponible pour un nouveau prêt. Un conseiller peut étudier avec vous les pistes possibles.';
     } else if (gain > 500) {
       gb.hidden = false; $('cap-gain-big').textContent = '+ ' + eur(roundK(gain));
-      $('cap-gain-txt').textContent = 'de pouvoir d’achat dans le neuf, grâce ' + whyTxt + '.';
+      $('cap-gain-txt').textContent = 'de budget dans le neuf par rapport à l’ancien, grâce ' + whyTxt + '.';
     } else {
       gb.hidden = false; $('cap-gain-big').textContent = 'Comparaison';
       $('cap-gain-txt').textContent = 'Avec vos données, le neuf et l’ancien sont proches. Parlons-en pour trouver la meilleure option.';
     }
-    $('cap-mens').textContent = 'Mensualité maximale : ' + eur(en.M) + ' par mois (' + HYP.endettement + ' % de vos revenus' + (params.cha > 0 ? ', moins vos crédits en cours' : '') + ', assurance comprise).';
+    $('cap-mens').textContent = 'Votre mensualité maximale, ' + eur(en.M) + ' par mois, correspond à ' + HYP.endettement + ' % de vos revenus' + (params.cha > 0 ? ', moins vos crédits en cours' : '') + ', assurance comprise. Les prix sont arrondis au millier d’euros.';
     $('cap-ptz-note').textContent = en.ptz.eligible
       ? 'Dans le neuf, votre prêt à taux zéro de ' + eur(en.P) + ' est inclus : il se rembourse sans intérêts, après un différé.'
       : (params.rp && params.primo ? 'Le PTZ n’est pas retenu dans cette simulation (voir les conditions ci-dessous).' : '');
     $('cap-ptz-note').hidden = !$('cap-ptz-note').textContent;
     $('cap-neuf-tag').textContent = en.ptz.eligible ? 'Avec PTZ' + (en.alOn ? ' et Action Logement' : '') : (en.alOn ? 'Avec Action Logement' : 'Sans aide');
-    $('cap-sub').textContent = 'Simulation du ' + new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · prêt sur ' + dur + ' ans';
+    $('cap-sub').textContent = 'Simulation du ' + new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + ', assurance emprunteur comprise.';
   };
   slider.addEventListener('input', render);
 
@@ -330,18 +357,17 @@
     var lines = [
       'SIMULATION DE CAPACITÉ D’EMPRUNT',
       'Revenus nets mensuels du foyer : ' + p.rev + ' € · Crédits en cours : ' + p.cha + ' €/mois · Apport : ' + p.app + ' €',
-      'Département : ' + g('dep') + ' · Personnes dans le logement : ' + p.nbp,
+      'Zone : ' + (ZONE_LAB[g('dep')] || g('dep')) + ' · Personnes dans le logement : ' + p.nbp,
       'Résidence principale : ' + (p.rp ? 'oui' : 'non') + ' · Primo-accédant : ' + (p.primo ? 'oui' : 'non') + ' · Action Logement : ' + ({ oui: 'oui (salarié du privé, 10 salariés et +)', non: 'non', nsp: 'ne sait pas' }[p.alRaw]),
       'Résultat sur ' + HYP.dureeDefaut + ' ans : neuf ' + eur(en.prix) + ' (PTZ : ' + (en.ptz.eligible ? eur(en.P) : 'non') + ', Action Logement : ' + (en.alOn ? 'oui' : 'non') + ') · ancien ' + eur(ea.prix),
-      'Civilité : ' + (form.querySelector('input[name="civilite"]:checked') ? form.querySelector('input[name="civilite"]:checked').value : 'non précisée')
+      'Page : ' + location.pathname
     ];
     var payload = { fields: [{ name: 'firstname', value: g('prenom') }, { name: 'lastname', value: g('nom') }, { name: 'email', value: g('email') }, { name: 'phone', value: g('telephone') }, { name: 'message', value: lines.join('\n') }], context: { pageUri: location.href, pageName: document.title } };
     startWait();
     /* Registre des simulations (Google Sheet) : une ligne par simulation, pour l'équipe commerciale. N'empêche jamais l'affichage du résultat. */
     try {
-      var civ = form.querySelector('input[name="civilite"]:checked');
-      var row = { action: 'simulation', id: 'SIM-' + Date.now().toString(36).toUpperCase(), date: new Date().toISOString(), civilite: civ ? civ.value : '', prenom: g('prenom'), nom: g('nom'), email: g('email'), telephone: g('telephone'),
-        revenus: p.rev, charges: p.cha, apport: p.app, departement: g('dep'), zone_ptz: p.zone, personnes: p.nbp, residence_principale: p.rp ? 'oui' : 'non', primo_accedant: p.primo ? 'oui' : 'non', action_logement: { oui: 'oui', non: 'non', nsp: 'ne sait pas' }[p.alRaw],
+      var row = { action: 'simulation', id: 'SIM-' + Date.now().toString(36).toUpperCase(), date: new Date().toISOString(), civilite: '', prenom: g('prenom'), nom: g('nom'), email: g('email'), telephone: g('telephone'),
+        revenus: p.rev, charges: p.cha, apport: p.app, departement: ZONE_LAB[g('dep')] || g('dep'), zone_ptz: p.zone, personnes: p.nbp, residence_principale: p.rp ? 'oui' : 'non', primo_accedant: p.primo ? 'oui' : 'non', action_logement: { oui: 'oui', non: 'non', nsp: 'ne sait pas' }[p.alRaw],
         duree: HYP.dureeDefaut, taux: HYP.taux, mensualite_max: Math.round(en.M), eligible_ptz: en.ptz.eligible ? 'oui' : 'non', ptz: Math.round(en.P), prix_max_neuf: Math.round(en.prix), budget_neuf: Math.round(en.total), prix_max_ancien: Math.round(ea.prix), budget_ancien: Math.round(ea.total),
         ecart_neuf_ancien: Math.round(en.prix - ea.prix), page: location.pathname };
       fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(row) }).catch(function () {});
