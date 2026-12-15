@@ -1,4 +1,4 @@
-// Immodrim : registre des estimations (Google Apps Script) - v9
+// Immodrim : registre des estimations (Google Apps Script) - v9.2
 // La clé secrète de Cédric (lien de validation) n'est PAS écrite ici : elle est stockée dans
 // les propriétés du script (Paramètres du projet > Propriétés du script > ADMIN_KEY).
 // Pour en créer une nouvelle (ou la changer), exécuter une fois la fonction changerCle().
@@ -27,6 +27,7 @@ function doGet(e) {
   if (!r) return json_({ error: 'notfound' });
   var admin = !!KEY && p.k === KEY, client = !admin && p.t && p.t === String(val_(sh, r, 'jeton'));
   if (!admin && !client) return json_({ error: 'forbidden' });
+  rattraper_(sh, r);
   var vals = sh.getRange(r, 1, 1, COLS.length).getDisplayValues()[0], o = {};
   COLS.forEach(function (c, i) { if (admin || PUBLIC.indexOf(c) >= 0) o[c] = vals[i]; });
   return json_(o);
@@ -142,16 +143,48 @@ function range_(d) {
   } catch (err) { return null; }
 }
 
+// Les services publics (adresses, ventes) ont des pannes de quelques secondes : on réessaie avant d'abandonner.
+function lire_(u, essais) {
+  var err = '';
+  for (var i = 0; i < essais; i++) {
+    if (i) Utilities.sleep(i * 800);
+    try {
+      var rep = UrlFetchApp.fetch(u, { muteHttpExceptions: true }), code = rep.getResponseCode();
+      if (code === 200) return JSON.parse(rep.getContentText());
+      err = 'réponse ' + code;
+    } catch (e) { err = String(e); }
+  }
+  throw new Error(u.split('/')[2] + ' : ' + err);
+}
+// Adresse -> coordonnées : Base Adresse Nationale, puis Géoplateforme (IGN) en secours.
+function geocoder_(adresse) {
+  var q = '/search/?limit=1&q=' + encodeURIComponent(adresse);
+  try { return lire_('https://api-adresse.data.gouv.fr' + q, 2); }
+  catch (e) { return lire_('https://data.geopf.fr/geocodage' + q.replace('/search/', '/search'), 3); }
+}
+// Si une panne a empêché le calcul du prix à l'envoi, on le refait à l'ouverture de la fiche.
+function rattraper_(sh, r) {
+  try {
+    if (val_(sh, r, 'statut') !== 'Estimation auto' || val_(sh, r, 'fourchette_basse') || !val_(sh, r, 'adresse')) return;
+    var c = String(val_(sh, r, 'comparables'));
+    if (c.indexOf('"err"') < 0 || c.indexOf('adresse introuvable') >= 0) return;
+    var vals = sh.getRange(r, 1, 1, COLS.length).getDisplayValues()[0], d = {};
+    COLS.forEach(function (k, i) { d[k] = vals[i]; });
+    d.comparables = comparables_(d); col_(sh, r, 'comparables', d.comparables);
+    var rg = range_(d);
+    if (rg) { col_(sh, r, 'fourchette_basse', rg[0]); col_(sh, r, 'fourchette_haute', rg[1]); col_(sh, r, 'ajustements', rg[2]); }
+  } catch (err) {}
+}
+
 // Ventes proches (DVF via l'API du Cerema) + adresses approchées (Base Adresse Nationale). Ne bloque jamais l'enregistrement.
 function comparables_(d) {
   try {
-    var get = function (u) { return JSON.parse(UrlFetchApp.fetch(u, { muteHttpExceptions: true }).getContentText()); };
-    var g = get('https://api-adresse.data.gouv.fr/search/?limit=1&q=' + encodeURIComponent(d.adresse || ''));
+    var g = geocoder_(d.adresse || '');
     var f = g.features && g.features[0]; if (!f) return JSON.stringify({ err: 'adresse introuvable' });
     var x0 = f.geometry.coordinates[0], y0 = f.geometry.coordinates[1], code = f.properties.citycode;
     var type = d.type === 'Maison' ? '111' : '121';
     var an = new Date().getFullYear() - 5, s = parseFloat(d.surface) || 0;
-    var j = get('https://apidf-preprod.cerema.fr/dvf_opendata/geomutations/?code_insee=' + code + '&codtypbien=' + type + '&anneemut_min=' + an + '&page_size=200&format=json');
+    var j = lire_('https://apidf-preprod.cerema.fr/dvf_opendata/geomutations/?code_insee=' + code + '&codtypbien=' + type + '&anneemut_min=' + an + '&page_size=200&format=json', 3);
     var cen = function (geom) { var pts = []; (function w(a) { if (typeof a[0] === 'number') pts.push(a); else a.forEach(w); })(geom.coordinates);
       return [pts.reduce(function (q, p) { return q + p[0]; }, 0) / pts.length, pts.reduce(function (q, p) { return q + p[1]; }, 0) / pts.length]; };
     var dist = function (x, y) { return Math.sqrt(Math.pow((x - x0) * Math.cos(y0 * Math.PI / 180), 2) + Math.pow(y - y0, 2)) * 111320; };
