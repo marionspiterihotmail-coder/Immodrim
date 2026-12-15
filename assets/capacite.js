@@ -107,6 +107,21 @@
     if (window.gtag && c.audience) { window.gtag('event', 'simulateur_etape', { etape: n, page_simulateur: page }); }
     if (window.fbq && c.ads) { window.fbq('trackCustom', 'SimulateurEtape', { etape: n, page_simulateur: page }); }
   };
+  /* Parcours anonyme pour TOUS les visiteurs : chaque moment clé est compté une fois par visite de page dans les statistiques
+     Vercel (sans cookie), comme une page « /simulation-emprunt/… ». Aucune réponse ni coordonnée n'est transmise.
+     window.va n'existe que sur immodrim.com (voir main.js). */
+  var counted = {};
+  var mark = function (name) {
+    if (counted[name]) { return; } counted[name] = true;
+    if (window.va) { window.va('pageview', { path: location.pathname.replace(/\.html$|\/$/, '') + '/' + name }); }
+  };
+  var STEP_MARK = ['', '2-situation', '3-budget', '4-coordonnees'];
+  var firstTouch = function () {
+    if (cur === 0) { mark('1-commence'); }
+    if (cur === steps.length - 1) { mark('5-coordonnees-commencees'); }
+  };
+  form.addEventListener('input', firstTouch);
+  form.addEventListener('change', firstTouch);
   var started = false;
   var show = function (i) {
     cur = i;
@@ -117,7 +132,7 @@
     var first = steps[i].querySelector('input[type="text"],input[type="email"]');
     if (first && window.matchMedia('(min-width: 800px)').matches) { first.focus({ preventScroll: true }); }
     /* au chargement, on ne fait pas défiler la page : le visiteur doit voir le titre */
-    if (started) { top(form); trackStep(i + 1); } started = true;
+    if (started) { top(form); trackStep(i + 1); if (STEP_MARK[i]) { mark(STEP_MARK[i]); } } started = true;
   };
 
   var rules = {
@@ -321,7 +336,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (field('website').value) { return; }
-    if (!validStep(cur)) { return; }
+    if (!validStep(cur)) { mark('erreur-saisie-coordonnees'); return; }
     var btn = form.querySelector('button[type="submit"]'); btn.disabled = true;
     var p = readParams(), g = function (n) { var el = field(n); return el ? (el.value || '').trim() : ''; };
     var en = engine(p, HYP.dureeDefaut, true), ea = engine(p, HYP.dureeDefaut, false);
@@ -350,8 +365,10 @@
     Promise.all([Promise.race([hubP, guard]), minWait]).then(function () {
       if (window.fbq && consent().ads) { window.fbq('track', 'Lead', { content_name: 'capacite-emprunt' }); }
       if (window.gtag && consent().audience) { window.gtag('event', 'generate_lead', { form: 'capacite-emprunt' }); }
+      mark('6-resultat-affiche');
       showResult(p);
     }).catch(function () {
+      mark('erreur-envoi');
       stopWait(); form.hidden = false;
       status.textContent = 'L’envoi a échoué. Merci de réessayer dans un instant.'; status.className = 'form-status err';
     }).then(function () { btn.disabled = false; });
