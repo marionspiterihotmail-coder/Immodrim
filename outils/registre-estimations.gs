@@ -33,12 +33,14 @@ function doGet(e) {
 }
 
 var SIM_COLS = ['date', 'id', 'statut_suivi', 'civilite', 'prenom', 'nom', 'email', 'telephone', 'revenus', 'charges', 'apport', 'departement', 'zone_ptz', 'personnes', 'residence_principale', 'primo_accedant', 'action_logement', 'duree', 'taux', 'mensualite_max', 'eligible_ptz', 'ptz', 'prix_max_neuf', 'budget_neuf', 'prix_max_ancien', 'budget_ancien', 'ecart_neuf_ancien', 'page', 'note_commercial'];
+// Garde le premier 0 du téléphone et empêche qu'un texte saisi soit lu comme une formule.
+function texte_(v) { return typeof v === 'string' && /^[=+\-@0]/.test(v) ? "'" + v : v; }
 function simulation_(d) {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName('Simulations');
-  if (!sh) { sh = ss.insertSheet('Simulations'); sh.appendRow(SIM_COLS); sh.setFrozenRows(1); }
+  if (!sh) { sh = ss.insertSheet('Simulations', ss.getSheets().length); sh.appendRow(SIM_COLS); sh.setFrozenRows(1); }
   d.statut_suivi = 'À rappeler'; d.note_commercial = '';
-  sh.appendRow(SIM_COLS.map(function (c) { return d[c] === undefined ? '' : d[c]; }));
-  return json_({ ok: true });
+  sh.appendRow(SIM_COLS.map(function (c) { return d[c] === undefined ? '' : texte_(d[c]); }));
+  return json_({ ok: true, id: d.id });
 }
 
 function doPost(e) {
@@ -69,7 +71,7 @@ function doPost(e) {
   d.fiche = SITE + '/fiche?id=' + encodeURIComponent(d.id) + '&k=' + KEY;
   d.comparables = comparables_(d);
   var rg = range_(d); if (rg) { d.fourchette_basse = rg[0]; d.fourchette_haute = rg[1]; d.ajustements = rg[2]; }
-  sh.appendRow(COLS.map(function (c) { return d[c] === undefined ? '' : d[c]; }));
+  sh.appendRow(COLS.map(function (c) { return d[c] === undefined ? '' : texte_(d[c]); }));
   if (CacheService.getScriptCache().get('mail_' + d.id)) { envoyerMail_(sh, rowOf_(sh, d.id)); }
   return json_({ ok: true, id: d.id, t: d.jeton });
 }
