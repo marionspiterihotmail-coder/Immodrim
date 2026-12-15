@@ -1,4 +1,4 @@
-// Immodrim : registre des estimations (Google Apps Script) - v9.2
+// Immodrim : registre des estimations (Google Apps Script) - v10
 // La clé secrète de Cédric (lien de validation) n'est PAS écrite ici : elle est stockée dans
 // les propriétés du script (Paramètres du projet > Propriétés du script > ADMIN_KEY).
 // Pour en créer une nouvelle (ou la changer), exécuter une fois la fonction changerCle().
@@ -176,27 +176,65 @@ function rattraper_(sh, r) {
   } catch (err) {}
 }
 
-// Ventes proches (DVF via l'API du Cerema) + adresses approchées (Base Adresse Nationale). Ne bloque jamais l'enregistrement.
+// Toutes les ventes d'une ville sur 6 ans : fichiers officiels « Demandes de valeurs foncières géolocalisées » (data.gouv.fr),
+// un fichier par ville et par an, mis à jour deux fois par an. type : '1' = maison, '2' = appartement.
+// On garde les ventes d'un seul logement, sans dépendance vendue avec, hors logements neufs sur plan.
+function ventes_(code, type) {
+  var an = new Date().getFullYear(), dep = /^97/.test(code) ? code.slice(0, 3) : code.slice(0, 2), reste = [], textes = [];
+  for (var y = an; y >= an - 6; y--) reste.push('https://files.data.gouv.fr/geo-dvf/latest/csv/' + y + '/communes/' + dep + '/' + code + '.csv');
+  for (var t = 0; t < 4 && reste.length; t++) {
+    if (t) Utilities.sleep(t * 800);
+    var rep = [], rates = [];
+    try { rep = UrlFetchApp.fetchAll(reste.map(function (u) { return { url: u, muteHttpExceptions: true }; })); } catch (e) {}
+    reste.forEach(function (u, i) { var c = rep[i] ? rep[i].getResponseCode() : 0;
+      if (c === 200) textes.push(rep[i].getContentText()); else if (c !== 404) rates.push(u); }); // 404 : année pas encore (ou plus) publiée
+    reste = rates;
+  }
+  if (reste.length || !textes.length) throw new Error('ventes indisponibles');
+  var out = [];
+  textes.forEach(function (txt) {
+    var lignes = txt.split('\n'), col = {}, M = {};
+    lignes[0].trim().split(',').forEach(function (n, i) { col[n] = i; });
+    for (var k = 1; k < lignes.length; k++) {
+      if (!lignes[k]) continue;
+      var v = lignes[k].indexOf('"') >= 0 ? Utilities.parseCsv(lignes[k])[0] : lignes[k].split(','), g = function (n) { return v[col[n]] || ''; };
+      var id = g('id_mutation'), m = M[id] || (M[id] = { ok: true, loc: {}, terr: {} });
+      if (g('nature_mutation') !== 'Vente') m.ok = false;
+      if (g('surface_terrain')) m.terr[g('id_parcelle') + g('nature_culture') + g('surface_terrain')] = +g('surface_terrain');
+      if (g('code_type_local')) m.loc[[g('id_parcelle'), g('code_type_local'), g('surface_reelle_bati'), g('lot1_numero'), g('adresse_numero')].join('|')] =
+        { t: g('code_type_local'), date: g('date_mutation'), prix: +g('valeur_fonciere'), sb: +g('surface_reelle_bati'), x: +g('longitude'), y: +g('latitude'),
+          adresse: [g('adresse_numero') + g('adresse_suffixe').toLowerCase(), g('adresse_nom_voie').toLowerCase().replace(/(^|[ '-])([a-zà-ÿ])/g, function (z, p, c) { return p + c.toUpperCase(); })].join(' ').trim() + ', ' + g('code_postal') + ' ' + g('nom_commune') };
+    }
+    Object.keys(M).forEach(function (id) { var m = M[id], l = Object.keys(m.loc);
+      if (!m.ok || l.length !== 1) return; var o = m.loc[l[0]];
+      if (o.t !== type || !o.x || !o.y) return;
+      o.terr = Object.keys(m.terr).reduce(function (q, c) { return q + m.terr[c]; }, 0); delete o.t; out.push(o); });
+  });
+  return out;
+}
+
+// Choix des ventes : jusqu'à 20, les plus récentes autour de l'adresse. On part du plus proche et du plus récent,
+// et on élargit seulement s'il n'y a pas assez de ventes : [rayon en mètres, ancienneté en années, nombre de ventes suffisant].
+var PALIERS = [[300, 3, 20], [500, 3, 20], [1000, 3, 10], [1000, 6, 5], [2000, 6, 5], [4000, 6, 3]];
+function choisir_(liste, paliers, auj) {
+  for (var i = 0; i < paliers.length; i++) {
+    var P = paliers[i], min = new Date(auj.getFullYear() - P[1], auj.getMonth(), auj.getDate()).toISOString().slice(0, 10);
+    var l = liste.filter(function (o) { return o.dist <= P[0] && o.date >= min; });
+    if (l.length >= P[2]) return l.sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 20).sort(function (a, b) { return a.dist - b.dist; });
+  }
+  return null;
+}
+
+// Ventes proches de l'adresse. Ne bloque jamais l'enregistrement.
 function comparables_(d) {
   try {
     var g = geocoder_(d.adresse || '');
     var f = g.features && g.features[0]; if (!f) return JSON.stringify({ err: 'adresse introuvable' });
-    var x0 = f.geometry.coordinates[0], y0 = f.geometry.coordinates[1], code = f.properties.citycode;
-    var type = d.type === 'Maison' ? '111' : '121';
-    var an = new Date().getFullYear() - 5, s = parseFloat(d.surface) || 0;
-    var j = lire_('https://apidf-preprod.cerema.fr/dvf_opendata/geomutations/?code_insee=' + code + '&codtypbien=' + type + '&anneemut_min=' + an + '&page_size=200&format=json', 3);
-    var cen = function (geom) { var pts = []; (function w(a) { if (typeof a[0] === 'number') pts.push(a); else a.forEach(w); })(geom.coordinates);
-      return [pts.reduce(function (q, p) { return q + p[0]; }, 0) / pts.length, pts.reduce(function (q, p) { return q + p[1]; }, 0) / pts.length]; };
-    var dist = function (x, y) { return Math.sqrt(Math.pow((x - x0) * Math.cos(y0 * Math.PI / 180), 2) + Math.pow(y - y0, 2)) * 111320; };
-    var items = (j.features || []).map(function (ft) { var p = ft.properties, c = cen(ft.geometry);
-      return { date: p.datemut, prix: +p.valeurfonc, sb: +p.sbati, terr: +p.sterr || 0, x: c[0], y: c[1], dist: Math.round(dist(c[0], c[1])), vefa: p.vefa, nb: p.nblocmut }; })
-      .filter(function (o) { return o.nb === 1 && !o.vefa && o.prix > 100000 && o.sb > 0 && (!s || (o.sb >= s * 0.6 && o.sb <= s * 1.5)); })
-      .sort(function (a, b) { return a.dist - b.dist; }).slice(0, 5);
-    var reqs = items.map(function (o) { return { url: 'https://api-adresse.data.gouv.fr/reverse/?limit=1&lon=' + o.x + '&lat=' + o.y, muteHttpExceptions: true }; });
-    var resp = reqs.length ? UrlFetchApp.fetchAll(reqs) : [];
-    items.forEach(function (o, i) { var rf = null; try { rf = JSON.parse(resp[i].getContentText()).features[0]; } catch (e2) {}
-      o.adresse = rf ? rf.properties.name + ', ' + rf.properties.postcode + ' ' + rf.properties.city : ''; delete o.vefa; delete o.nb; });
-    return JSON.stringify({ x: x0, y: y0, items: items });
+    var x0 = f.geometry.coordinates[0], y0 = f.geometry.coordinates[1], s = parseFloat(d.surface) || 0;
+    var liste = ventes_(f.properties.citycode, d.type === 'Maison' ? '1' : '2')
+      .filter(function (o) { return o.prix > 100000 && o.sb > 0 && (!s || (o.sb >= s * 0.6 && o.sb <= s * 1.5)); });
+    liste.forEach(function (o) { o.dist = Math.round(Math.sqrt(Math.pow((o.x - x0) * Math.cos(y0 * Math.PI / 180), 2) + Math.pow(o.y - y0, 2)) * 111320); });
+    return JSON.stringify({ x: x0, y: y0, items: choisir_(liste, PALIERS, new Date()) || [] });
   } catch (err) { return JSON.stringify({ err: String(err) }); }
 }
 // À exécuter UNE fois à la main si Google redemande des autorisations.
