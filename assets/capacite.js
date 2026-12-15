@@ -1,5 +1,5 @@
 /* Immodrim — simulateur de capacité d'emprunt : neuf (avec PTZ / Action Logement) ou ancien.
-   Parcours en 5 écrans -> HubSpot -> résultat immédiat. Le calcul se fait dans le navigateur. */
+   Parcours en 4 écrans -> HubSpot -> résultat immédiat. Le calcul se fait dans le navigateur. */
 (function () {
   'use strict';
   var form = document.getElementById('cap-form');
@@ -99,40 +99,7 @@
   var field = function (n) { return form.elements[n]; };
   var digits = function (v) { return parseInt(String(v || '').replace(/\D/g, ''), 10) || 0; };
 
-  var verdict = function () {
-    var p = readParams(), box = $('cap-verdict');
-    box.textContent = '';
-    var mk = function (cls, title, text) {
-      var d = document.createElement('div'); d.className = 'aide ' + cls;
-      var h = document.createElement('h3'); h.textContent = title; d.appendChild(h);
-      var q = document.createElement('p'); q.textContent = text; d.appendChild(q);
-      box.appendChild(d); return d;
-    };
-    var e = engine(p, HYP.dureeDefaut, true), z = e.ptz;
-    /* Avant-goût du résultat : un palier arrondi à la dizaine de milliers inférieure */
-    var palier = Math.floor(e.prix / 10000) * 10000;
-    if (e.M > 0 && palier >= 50000) {
-      var t = document.createElement('div'); t.className = 'cap-teaser';
-      var tl = document.createElement('p'); tl.className = 'cap-teaser-lab'; tl.textContent = 'Bonne nouvelle : dans le neuf, votre budget dépasse'; t.appendChild(tl);
-      var tv = document.createElement('p'); tv.className = 'cap-teaser-val'; tv.textContent = eur(palier); t.appendChild(tv);
-      var ts = document.createElement('p'); ts.className = 'cap-teaser-sub'; ts.textContent = 'Votre résultat détaillé compare aussi l’ancien, avec votre mensualité.'; t.appendChild(ts);
-      box.appendChild(t);
-    }
-    if (z.eligible) {
-      mk('ok', 'Vous semblez éligible au prêt à taux zéro', 'Dans le neuf, il peut financer jusqu’à ' + Math.round(z.quotite * 100) + ' % de votre achat, sans intérêts. Il est inclus dans votre résultat.');
-    } else {
-      var why = {
-        ressources: 'Vos revenus dépassent le plafond de ressources pour ' + p.nbp + (p.nbp > 1 ? ' personnes' : ' personne') + ' dans cette zone (environ ' + eur(z.plafond) + ' de revenu fiscal de référence).',
-        capacite: 'Avec vos charges actuelles, il ne reste pas de capacité de remboursement pour un prêt principal, or le PTZ ne peut pas le dépasser.',
-        rp: 'Le PTZ finance uniquement une résidence principale.',
-        primo: 'Le PTZ est réservé aux primo-accédants : vous ne devez pas avoir été propriétaire de votre résidence principale ces deux dernières années.'
-      }[z.reason];
-      mk('no', 'Pas de PTZ dans votre cas', why + ' La comparaison neuf et ancien reste possible.');
-    }
-    if (p.al) { mk('ok', 'Le prêt Action Logement peut s’ajouter', 'Ce prêt à taux réduit, sous conditions, est inclus dans votre résultat pour le neuf.'); }
-    else { mk('no', p.alRaw === 'nsp' ? 'Action Logement : à vérifier' : 'Pas de prêt Action Logement', p.alRaw === 'nsp' ? 'Il est réservé aux salariés d’entreprises privées de 10 salariés ou plus. Si c’est votre cas, votre budget sera encore plus élevé.' : 'Il est réservé aux salariés d’entreprises privées de 10 salariés ou plus.'); }
-  };
-
+  /* Aucun montant ni indice de résultat n'est montré avant l'envoi des coordonnées (choix de Marion, 15 déc. 2026) */
   var top = function (f) { var r = f.getBoundingClientRect(); if (Math.abs(r.top - 84) > 24) { var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({ top: Math.max(0, r.top + window.pageYOffset - 84), behavior: rm ? 'auto' : 'smooth' }); } };
   /* Mesure de chaque étape atteinte (pour voir où les visiteurs s'arrêtent), seulement avec l'accord cookies */
   var trackStep = function (n) {
@@ -147,7 +114,6 @@
     count.textContent = 'Étape ' + (i + 1) + ' sur ' + steps.length;
     form.style.setProperty('--sp', i + 1);
     status.textContent = '';
-    if (steps[i].dataset.step === '4') { verdict(); }
     var first = steps[i].querySelector('input[type="text"],input[type="email"]');
     if (first && window.matchMedia('(min-width: 800px)').matches) { first.focus({ preventScroll: true }); }
     /* au chargement, on ne fait pas défiler la page : le visiteur doit voir le titre */
@@ -318,7 +284,12 @@
     $('cap-mens').textContent = 'Votre mensualité maximale, ' + eur(en.M) + ' par mois, correspond à ' + HYP.endettement + ' % de vos revenus' + (params.cha > 0 ? ', moins vos crédits en cours' : '') + ', assurance comprise. Les prix sont arrondis au millier d’euros.';
     $('cap-ptz-note').textContent = en.ptz.eligible
       ? 'Dans le neuf, votre prêt à taux zéro de ' + eur(en.P) + ' est inclus : il se rembourse sans intérêts, après un différé.'
-      : (params.rp && params.primo ? 'Le PTZ n’est pas retenu dans cette simulation (voir les conditions ci-dessous).' : '');
+      : ({
+        ressources: 'Pas de prêt à taux zéro dans cette simulation : vos revenus dépassent le plafond de ressources pour ' + params.nbp + (params.nbp > 1 ? ' personnes' : ' personne') + ' dans cette zone (environ ' + eur(en.ptz.plafond) + ' de revenu fiscal de référence).',
+        capacite: 'Pas de prêt à taux zéro dans cette simulation : avec vos charges actuelles, il ne reste pas de capacité de remboursement pour un prêt principal.',
+        rp: 'Pas de prêt à taux zéro dans cette simulation : il finance uniquement une résidence principale.',
+        primo: 'Pas de prêt à taux zéro dans cette simulation : il est réservé aux primo-accédants.'
+      }[en.ptz.reason] || '');
     $('cap-ptz-note').hidden = !$('cap-ptz-note').textContent;
     $('cap-neuf-tag').textContent = en.ptz.eligible ? 'Avec PTZ' + (en.alOn ? ' et Action Logement' : '') : (en.alOn ? 'Avec Action Logement' : 'Sans aide');
     $('cap-sub').textContent = 'Simulation du ' + new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + ', assurance emprunteur comprise.';
