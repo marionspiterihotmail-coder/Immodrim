@@ -12,7 +12,7 @@
 /* ===== Formulaire en écrans (mêmes bases que l'estimation) ===== */
 .cap-card .estim-step { display: none; }
 .cap-card .estim-step.is-active { display: block; }
-.cap-card .estim-bar span { width: calc(var(--sp, 1) / 5 * 100%); background: linear-gradient(90deg, var(--cap-funk), var(--cap-violet)); }
+.cap-card .estim-bar span { width: calc(var(--sp, 1) / 4 * 100%); background: linear-gradient(90deg, var(--cap-funk), var(--cap-violet)); }
 .cap-card .estim-count { color: var(--black); }
 .cap-card .hint { display: block; color: var(--muted); font-size: .85rem; font-weight: 500; }
 .cap-card .with-unit input { padding-right: 5.6rem; }
@@ -29,17 +29,6 @@
 @media (max-width: 420px) { .opts-3 .opt span { font-size: .85rem; padding-inline: .3rem; } }
 .cap-card .opt input:checked + span { border-color: var(--cap-violet); background: var(--brand-soft); box-shadow: 0 0 0 3px rgba(75, 59, 224, .15); }
 
-/* Écran « Vos aides » */
-.aides { display: grid; gap: .8rem; margin-bottom: 1.4rem; }
-.aide { position: relative; border-radius: 20px; padding: 1.1rem 1.2rem 1.1rem 3.6rem; }
-.aide h3 { margin: 0 0 .25rem; font-size: 1.08rem; line-height: 1.3; }
-.aide p { margin: 0; font-size: .95rem; line-height: 1.5; }
-.aide::before { content: ""; position: absolute; left: 1.1rem; top: 1.1rem; width: 28px; height: 28px; border-radius: 50%; background-position: center; background-repeat: no-repeat; background-size: 16px; }
-.aide.ok { background: var(--brand-soft); border: 1.5px solid #d9d4ff; color: var(--ink); }
-.aide.ok::before { background-color: var(--cap-violet); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E"); }
-.aide.no { background: var(--gray); border: 1.5px solid #e6e6ec; color: var(--muted); }
-.aide.no h3 { color: var(--ink); }
-.aide.no::before { background-color: #c9c9d6; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E"); }
 
 /* Attente : la barre se remplit pendant le calcul */
 .cap-wait .w-prog { animation-duration: 3s; }
@@ -158,11 +147,6 @@
 .cmp-note[hidden] { display: none; }
 
 /* Avant-goût du résultat (étape 4) */
-.cap-teaser { border-radius: 20px; padding: 1.1rem 1.2rem; color: #fff; background: linear-gradient(120deg, var(--cap-violet), var(--cap-funk) 70%, #b04dff); }
-.cap-teaser p { margin: 0; }
-.cap-teaser-lab { font-weight: 700; font-size: .98rem; }
-.cap-teaser-val { font-size: clamp(2.1rem, 8vw, 2.7rem); font-weight: 800; line-height: 1.1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; margin: .2rem 0 !important; }
-.cap-teaser-sub { font-size: .88rem; opacity: .9; }
 
 /* Boutons Oui / Non centrés comme les autres choix */
 .cap-card .opts-civ .opt span { justify-content: center; }

@@ -22,9 +22,9 @@
   <link rel="stylesheet" href="/assets/refonte.css?v=18">
   <link rel="stylesheet" href="/assets/guides.css?v=7">
   <link rel="stylesheet" href="/assets/avis.css?v=1">
-  <link rel="stylesheet" href="/assets/capacite.css?v=3">
+  <link rel="stylesheet" href="/assets/capacite.css?v=4">
   <script src="/assets/main.js?v=42" defer></script>
-  <script src="/assets/capacite.js?v=7" defer></script>
+  <script src="/assets/capacite.js?v=8" defer></script>
 </head>
 <body class="lp" data-cap-page="page-pub">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -49,7 +49,7 @@
 
         <div class="form-card estim-card cap-card">
           <form id="cap-form" method="post" novalidate>
-            <div class="estim-head"><p class="estim-count" id="cap-count" aria-live="polite">Étape 1 sur 5</p><div class="estim-bar" aria-hidden="true"><span></span></div></div>
+            <div class="estim-head"><p class="estim-count" id="cap-count" aria-live="polite">Étape 1 sur 4</p><div class="estim-bar" aria-hidden="true"><span></span></div></div>
 
             <fieldset class="estim-step" data-step="1">
               <legend>Où souhaitez-vous acheter&nbsp;?</legend>
@@ -78,17 +78,11 @@
               <div class="field"><label for="c-rev">Revenus nets mensuels du foyer</label><div class="with-unit"><input id="c-rev" name="rev" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex : 3 500" required><span aria-hidden="true">€ / mois</span></div><small class="hint">Avant impôt, primes régulières incluses. Additionnez les revenus si vous achetez à deux.</small></div>
               <div class="field"><label for="c-cha">Autres crédits en cours (auto, conso, leasing) et pensions</label><div class="with-unit"><input id="c-cha" name="cha" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span aria-hidden="true">€ / mois</span></div><small class="hint">Ce que vous remboursez chaque mois. Ne comptez pas le crédit du logement que vous allez vendre : il sera soldé à la vente. Laissez vide s’il n’y en a pas.</small></div>
               <div class="field"><label for="c-app">Votre apport personnel</label><div class="with-unit"><input id="c-app" name="app" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span aria-hidden="true">€</span></div><small class="hint">L’épargne que vous mettez dans l’achat, plus ce qu’il vous restera de la vente de votre logement actuel si vous en avez un.</small></div>
-              <div class="estim-actions"><button class="btn btn-ghost" type="button" data-prev>Retour</button><button class="btn btn-primary" type="button" data-next>Voir mes premiers résultats</button></div>
+              <div class="estim-actions"><button class="btn btn-ghost" type="button" data-prev>Retour</button><button class="btn btn-primary" type="button" data-next>Calculer ma capacité d’emprunt</button></div>
             </fieldset>
 
             <fieldset class="estim-step" data-step="4">
-              <legend>Vos premiers résultats</legend>
-              <div id="cap-verdict" class="aides" aria-live="polite"></div>
-              <div class="estim-actions"><button class="btn btn-ghost" type="button" data-prev>Retour</button><button class="btn btn-primary" type="button" data-next>Voir mon résultat détaillé</button></div>
-            </fieldset>
-
-            <fieldset class="estim-step" data-step="5">
-              <legend>Votre résultat détaillé est prêt&nbsp;!</legend>
+              <legend>Votre résultat est prêt&nbsp;!</legend>
               <p class="estim-sub">Indiquez vos coordonnées pour l’afficher tout de suite. Cédric Brachet, fondateur d’Immodrim, pourra vous rappeler pour en parler, sans engagement.</p>
               <div class="form-row">
                 <div class="field"><label for="c-prenom">Prénom *</label><input id="c-prenom" name="prenom" type="text" autocomplete="given-name" required></div>
@@ -196,7 +190,7 @@
           </div>
 
           <div class="dur">
-            <div class="dur-head"><label for="cap-dur">Autre durée<label for="cap-dur">Et sur une autre durée&nbsp;?</label>nbsp;?</label><output id="cap-dur-out" for="cap-dur">25 ans</output></div>
+            <div class="dur-head"><label for="cap-dur">Et sur une autre durée&nbsp;?</label><output id="cap-dur-out" for="cap-dur">25 ans</output></div>
             <input id="cap-dur" type="range" min="10" max="25" step="1" value="25" aria-describedby="dur-hint">
             <div class="dur-ticks" aria-hidden="true"><span>10 ans</span><span>15 ans</span><span>20 ans</span><span>25 ans</span></div>
             <p class="hint" id="dur-hint">Déplacez le curseur : tous les montants se mettent à jour.</p>
